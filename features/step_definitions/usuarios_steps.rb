@@ -1,3 +1,7 @@
+Dado('que no hay usuarios registrados') do
+  RepositorioUsuarios.new.delete_all
+end
+
 Cuando(/^creo un usuario$/) do
   request_body = { email: 'juan@test.com', dni: '44480134' }.to_json
   @response = Faraday.post('/usuarios', request_body, { 'Content-Type' => 'application/json' })

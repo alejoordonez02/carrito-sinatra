@@ -1,5 +1,7 @@
 # language: es
 Característica: ABM de usuarios
+  Antecedentes:
+    Dado que no hay usuarios registrados
 
   Escenario: user-1: Alta de usuario
     Cuando creo un usuario
