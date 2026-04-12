@@ -62,16 +62,16 @@ get '/usuarios' do
   logger.debug("GET /usuarios: #{@params}")
   usuarios = sistema.usuarios
   respuesta = []
-  usuarios.map { |u| respuesta << { email: u.email, dni: u.dni, id: u.id } }
+  usuarios.map { |u| respuesta << { mail: u.mail, dni: u.dni, id: u.id } }
   status 200
   json(respuesta)
 end
 
 post '/usuarios' do
   logger.debug("POST /usuarios: #{@params}")
-  usuario = sistema.crear_usuario(@params[:email], @params[:dni])
+  usuario = sistema.crear_usuario(@params[:mail], @params[:dni])
   status 201
-  { id: usuario.id, email: usuario.email, dni: usuario.dni }.to_json
+  { id: usuario.id, mail: usuario.mail, dni: usuario.dni }.to_json
 rescue UsuarioInvalidoError => e
   halt 400, { 'error': e.message }.to_json
 end

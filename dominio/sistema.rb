@@ -6,11 +6,11 @@ class Sistema
     @repositorio_usuarios = repositorio_usuarios
   end
 
-  def crear_usuario(email, dni)
-    usuario_existente = @repositorio_usuarios.find_by_email(email)
+  def crear_usuario(mail, dni)
+    usuario_existente = @repositorio_usuarios.find_by_mail(mail)
     raise UsuarioInvalidoError, 'el mail ingresado ya está en uso' unless usuario_existente.nil?
 
-    usuario = Usuario.new(email, dni)
+    usuario = Usuario.new(mail, dni)
     @repositorio_usuarios.save(usuario)
     usuario
   end

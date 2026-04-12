@@ -10,7 +10,7 @@ describe Sistema do
       repositorio_usuarios_mock = instance_double(RepositorioUsuarios)
 
       allow(repositorio_usuarios_mock).to receive(:save)
-      allow(repositorio_usuarios_mock).to receive(:find_by_email).and_return(instance_double(Usuario))
+      allow(repositorio_usuarios_mock).to receive(:find_by_mail).and_return(instance_double(Usuario))
 
       sistema = described_class.new(repositorio_usuarios_mock)
       expect { sistema.crear_usuario('un.mail@cualquiera.com', '12345678') }.to raise_error(UsuarioInvalidoError, 'el mail ingresado ya está en uso')

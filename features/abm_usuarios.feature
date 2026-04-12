@@ -13,17 +13,17 @@ Característica: ABM de usuarios
     Entonces tengo un listado vacio
 
   Escenario: user-3: Consulta de un usuario recién creado tiene el mail correcto
-    Dado que existe un usuario con email "pedro@test.com"
+    Dado que existe un usuario con mail "pedro@test.com"
     Cuando realizo la consulta de usuarios
-    Entonces el usuario con email "pedro@test.com" está en la lista
+    Entonces el usuario con mail "pedro@test.com" está en la lista
 
   Escenario: user-4: Consulta de un usuario recién creado tiene el DNI correcto
     Dado que existe un usuario con DNI "44480134"
     Cuando realizo la consulta de usuarios
     Entonces el usuario con DNI "44480134" está en la lista
 
-  Escenario: user-5 Usuario se crea con email único
-    Dado que existe un usuario con email "juan@test.com"
-    Cuando me intento registrar con el email "juan@test.com"
+  Escenario: user-5 Usuario se crea con mail único
+    Dado que existe un usuario con mail "juan@test.com"
+    Cuando me intento registrar con el mail "juan@test.com"
     Entonces la operación termina en error
     Y me avisa que el mail ya está en uso

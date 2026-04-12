@@ -3,7 +3,7 @@ Dado('que no hay usuarios registrados') do
 end
 
 Cuando(/^creo un usuario$/) do
-  request_body = { email: 'juan@test.com', dni: '44480134' }.to_json
+  request_body = { mail: 'juan@test.com', dni: '44480134' }.to_json
   @response = Faraday.post('/usuarios', request_body, { 'Content-Type' => 'application/json' })
 end
 
@@ -26,13 +26,13 @@ Entonces(/^tengo un listado vacio$/) do
   expect(parsed_response)
 end
 
-Dado('que existe un usuario con email {string}') do |email|
-  request_body = { email:, dni: '44480135' }.to_json
+Dado('que existe un usuario con mail {string}') do |mail|
+  request_body = { mail:, dni: '44480135' }.to_json
   Faraday.post('/usuarios', request_body, { 'Content-Type' => 'application/json' })
 end
 
 Dado('que existe un usuario con DNI {string}') do |dni|
-  request_body = { email: 'pedro@test.com', dni: }.to_json
+  request_body = { mail: 'pedro@test.com', dni: }.to_json
   Faraday.post('/usuarios', request_body, { 'Content-Type' => 'application/json' })
 end
 
@@ -40,9 +40,9 @@ Cuando('realizo la consulta de usuarios') do
   @response = Faraday.get('/usuarios')
 end
 
-Entonces('el usuario con email {string} está en la lista') do |email|
+Entonces('el usuario con mail {string} está en la lista') do |mail|
   parsed_response = JSON.parse(@response.body)
-  expect(parsed_response).to include(a_hash_including('email' => email))
+  expect(parsed_response).to include(a_hash_including('mail' => mail))
 end
 
 Entonces('el usuario con DNI {string} está en la lista') do |dni|
@@ -50,8 +50,8 @@ Entonces('el usuario con DNI {string} está en la lista') do |dni|
   expect(parsed_response).to include(a_hash_including('dni' => dni))
 end
 
-Cuando('me intento registrar con el email {string}') do |email|
-  request_body = { email:, dni: '24480139' }.to_json
+Cuando('me intento registrar con el mail {string}') do |mail|
+  request_body = { mail:, dni: '24480139' }.to_json
   @respuesta = Faraday.post('/usuarios', request_body, { 'Content-Type' => 'application/json' })
 end
 

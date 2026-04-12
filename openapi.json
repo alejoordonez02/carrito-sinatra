@@ -90,13 +90,13 @@
             "RequestCrearUsuario": {
                 "type": "object",
                 "properties": {
-                    "email": {
+                    "mail": {
                         "type": "string",
                         "example": "juan.perez@mail.com"
                     }
                 },
                 "required": [
-                    "email"
+                    "mail"
                 ]
             },
             "Response201CrearUsuario": {
@@ -106,7 +106,7 @@
                         "type": "string",
                         "example": 1
                     },
-                    "email": {
+                    "mail": {
                         "type": "string",
                         "example": "juan.perez@mail.com"
                     }
@@ -121,7 +121,7 @@
                             "type": "integer",
                             "example": 1
                         },
-                        "email": {
+                        "mail": {
                             "type": "string",
                             "example": "juan.perez@mail.com"
                         }
