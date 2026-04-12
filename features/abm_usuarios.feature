@@ -4,7 +4,7 @@ Característica: ABM de usuarios
   Escenario: user-1: Alta de usuario
     Cuando creo un usuario
     Entonces se le asigna un id
-    
+
   Escenario: user-2: Consulta de usuarios
     Dado que no existen usuario
     Cuando consulto los usuarios
@@ -14,3 +14,9 @@ Característica: ABM de usuarios
     Dado que existe un usuario con email "pedro@test.com"
     Cuando realizo la consulta de usuarios
     Entonces el usuario con email "pedro@test.com" está en la lista
+
+  @wip
+  Escenario: user-4: Consulta de un usuario recién creado tiene el DNI correcto
+    Dado que existe un usuario con DNI "44480134"
+    Cuando realizo la consulta de usuarios
+    Entonces el usuario con DNI "44480134" está en la lista
