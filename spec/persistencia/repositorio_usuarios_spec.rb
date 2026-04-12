@@ -4,12 +4,13 @@ require_relative '../../persistencia/repositorio_usuarios'
 
 describe RepositorioUsuarios, integration: true do
   it 'deberia guardar y asignar id si el usuario es nuevo' do
-    juan = Usuario.new('juan@test.com')
+    dni = '44480134'
+    juan = Usuario.new('juan@test.com', dni)
     described_class.new.save(juan)
     expect(juan.id).not_to be_nil
   end
 
-  xit 'debería guardar el DNI del usuario' do
+  it 'debería guardar el DNI del usuario' do
     dni = '44480134'
     juan = Usuario.new('juan@test.com', dni)
     described_class.new.save(juan)
@@ -19,7 +20,7 @@ describe RepositorioUsuarios, integration: true do
   it 'deberia recuperar todos' do
     repositorio = described_class.new
     cantidad_de_usuarios_iniciales = repositorio.all.size
-    juan = Usuario.new('juan@test.com')
+    juan = Usuario.new('juan@test.com', '44480134')
     repositorio.save(juan)
     expect(repositorio.all.size).to be(cantidad_de_usuarios_iniciales + 1)
   end

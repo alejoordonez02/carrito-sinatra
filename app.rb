@@ -69,7 +69,7 @@ end
 
 post '/usuarios' do
   logger.debug("POST /usuarios: #{@params}")
-  usuario = sistema.crear_usuario(@params[:email])
+  usuario = sistema.crear_usuario(@params[:email], @params[:dni])
   status 201
   { id: usuario.id, email: usuario.email }.to_json
 end

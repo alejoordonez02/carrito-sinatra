@@ -3,8 +3,8 @@ class Sistema
     @repositorio_usuarios = repositorio_usuarios
   end
 
-  def crear_usuario(email)
-    usuario = Usuario.new(email)
+  def crear_usuario(email, dni)
+    usuario = Usuario.new(email, dni)
     @repositorio_usuarios.save(usuario)
     usuario
   end

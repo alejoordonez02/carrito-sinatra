@@ -12,7 +12,8 @@ class RepositorioUsuarios < AbstractRepository
 
   def changeset(usuario)
     {
-      email: usuario.email
+      email: usuario.email,
+      dni: usuario.dni
     }
   end
 end
