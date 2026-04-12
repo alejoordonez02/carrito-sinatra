@@ -7,4 +7,11 @@ class Usuario
     @dni = dni
     @id = id
   end
+
+  def ==(other)
+    other.is_a?(Usuario) &&
+      @email == other.email &&
+      @dni == other.dni &&
+      @id == other.id
+  end
 end
