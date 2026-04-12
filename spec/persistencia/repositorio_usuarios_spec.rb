@@ -25,4 +25,11 @@ describe RepositorioUsuarios, integration: true do
     repositorio.save(juan)
     expect(repositorio.all.size).to be(cantidad_de_usuarios_iniciales + 1)
   end
+
+  xit 'debería recuperar usuario por email' do
+    juan = Usuario.new(email, dni)
+    repositorio = described_class.new
+    repositorio.save(juan)
+    expect(repositorio.find_by_email(juan.email)).to eq(juan)
+  end
 end
