@@ -72,6 +72,8 @@ post '/usuarios' do
   usuario = sistema.crear_usuario(@params[:email], @params[:dni])
   status 201
   { id: usuario.id, email: usuario.email, dni: usuario.dni }.to_json
+rescue UsuarioInvalidoError => e
+  halt 400, { 'error': e.message }.to_json
 end
 
 get '/openapi.json' do

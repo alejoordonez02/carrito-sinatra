@@ -49,3 +49,19 @@ Entonces('el usuario con DNI {string} está en la lista') do |dni|
   parsed_response = JSON.parse(@response.body)
   expect(parsed_response).to include(a_hash_including('dni' => dni))
 end
+
+Cuando('me intento registrar con el email {string}') do |email|
+  request_body = { email:, dni: '24480139' }.to_json
+  @respuesta = Faraday.post('/usuarios', request_body, { 'Content-Type' => 'application/json' })
+end
+
+Entonces('la operación termina en error') do
+  expect(@respuesta).not_to be_successful
+  cuerpo_respuesta = JSON.parse(@respuesta.body)
+  expect(cuerpo_respuesta['error']).not_to be_nil
+end
+
+Entonces('me avisa que el mail ya está en uso') do
+  cuerpo_respuesta = JSON.parse(@respuesta.body)
+  expect(cuerpo_respuesta['error']).to eq 'el mail ingresado ya está en uso'
+end
