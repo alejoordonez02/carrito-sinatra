@@ -62,7 +62,7 @@ get '/usuarios' do
   logger.debug("GET /usuarios: #{@params}")
   usuarios = sistema.usuarios
   respuesta = []
-  usuarios.map { |u| respuesta << { email: u.email, id: u.id } }
+  usuarios.map { |u| respuesta << { email: u.email, dni: u.dni, id: u.id } }
   status 200
   json(respuesta)
 end
@@ -71,7 +71,7 @@ post '/usuarios' do
   logger.debug("POST /usuarios: #{@params}")
   usuario = sistema.crear_usuario(@params[:email], @params[:dni])
   status 201
-  { id: usuario.id, email: usuario.email }.to_json
+  { id: usuario.id, email: usuario.email, dni: usuario.dni }.to_json
 end
 
 get '/openapi.json' do

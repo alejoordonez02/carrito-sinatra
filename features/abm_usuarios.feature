@@ -15,7 +15,6 @@ Característica: ABM de usuarios
     Cuando realizo la consulta de usuarios
     Entonces el usuario con email "pedro@test.com" está en la lista
 
-  @wip
   Escenario: user-4: Consulta de un usuario recién creado tiene el DNI correcto
     Dado que existe un usuario con DNI "44480134"
     Cuando realizo la consulta de usuarios

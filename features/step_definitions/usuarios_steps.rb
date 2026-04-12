@@ -23,7 +23,12 @@ Entonces(/^tengo un listado vacio$/) do
 end
 
 Dado('que existe un usuario con email {string}') do |email|
-  request_body = { email: }.to_json
+  request_body = { email:, dni: '44480135' }.to_json
+  Faraday.post('/usuarios', request_body, { 'Content-Type' => 'application/json' })
+end
+
+Dado('que existe un usuario con DNI {string}') do |dni|
+  request_body = { email: 'pedro@test.com', dni: }.to_json
   Faraday.post('/usuarios', request_body, { 'Content-Type' => 'application/json' })
 end
 
@@ -34,4 +39,9 @@ end
 Entonces('el usuario con email {string} está en la lista') do |email|
   parsed_response = JSON.parse(@response.body)
   expect(parsed_response).to include(a_hash_including('email' => email))
+end
+
+Entonces('el usuario con DNI {string} está en la lista') do |dni|
+  parsed_response = JSON.parse(@response.body)
+  expect(parsed_response).to include(a_hash_including('dni' => dni))
 end
