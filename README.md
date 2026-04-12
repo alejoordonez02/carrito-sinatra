@@ -1,7 +1,12 @@
 REST API
 ========
 
-[![pipeline status](https://gitlab.com/fiuba-memo2/ejemplos/restapi/badges/main/pipeline.svg)](https://gitlab.com/fiuba-memo2/ejemplos/restapi/commits/main)
+[![pipeline status](https://gitlab.com/fiuba-memo2/parejas-20261/pareja_13/badges/main/pipeline.svg)](https://gitlab.com/fiuba-memo2/parejas-20261/pareja_13/commits/main)
+
+Miembros del equipo:
+
+* Franco Lighterman Reismann
+* Alejo Ordoñez
 
 Este proyecto está basado en:
 
@@ -25,7 +30,7 @@ Inicialmente hay que instalar las dependencias:
 
 Luego para ejecutar test (cucumber + rspec) y linter (rubocop):
 
-    bundle exec rake    
+    bundle exec rake
 
 Finalmente para ejecutar la aplicación (ejecución de migrations y web):    
 
