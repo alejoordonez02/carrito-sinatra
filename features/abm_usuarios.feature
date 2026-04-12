@@ -19,3 +19,10 @@ Característica: ABM de usuarios
     Dado que existe un usuario con DNI "44480134"
     Cuando realizo la consulta de usuarios
     Entonces el usuario con DNI "44480134" está en la lista
+
+  @wip
+  Escenario: user-5 Usuario se crea con email único
+    Dado que existe un usuario con email "juan@test.com"
+    Cuando me intento registrar con el email "juan@test.com"
+    Entonces la operación termina en error
+    Y me avisa que el mail ya está en uso
