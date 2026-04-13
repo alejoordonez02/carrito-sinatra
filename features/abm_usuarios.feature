@@ -27,3 +27,10 @@ Característica: ABM de usuarios
     Cuando me intento registrar con el mail "juan@test.com"
     Entonces la operación termina en error
     Y me avisa que el mail ya está en uso
+
+  @wip
+  Escenario: user-6 Usuario se crea con dni único
+    Dado que existe un usuario con dni "44480134"
+    Cuando me intento registrar con el dni "44480134"
+    Entonces la operación termina en error
+    Y me avisa que el dni ya está en uso
