@@ -13,9 +13,8 @@ describe Usuario do
   end
 
   describe 'validaciones' do
-    xit 'debería levantar error si el DNI tiene algún caracter no numérico' do
-      expect { described_class.new('un@mail.com', 'abcdef', 1) }.to
-      raise_error(UsuarioInvalidoError, 'el dni tiene un formato inválido')
+    it 'debería levantar error si el DNI tiene algún caracter no numérico' do
+      expect { described_class.new('un@mail.com', 'abcdef', 1) }.to raise_error(UsuarioInvalidoError, 'el dni tiene un formato inválido')
     end
   end
 end
