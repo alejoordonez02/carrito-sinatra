@@ -33,7 +33,7 @@ describe RepositorioUsuarios, integration: true do
     expect(repositorio.find_by_mail(juan.mail)).to eq(juan)
   end
 
-  xit 'debería recuperar usuario por dni' do
+  it 'debería recuperar usuario por dni' do
     juan = Usuario.new(mail, dni)
     repositorio = described_class.new
     repositorio.save(juan)

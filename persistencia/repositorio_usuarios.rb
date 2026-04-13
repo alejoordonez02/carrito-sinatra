@@ -9,6 +9,11 @@ class RepositorioUsuarios < AbstractRepository
     load_object(row) unless row.nil?
   end
 
+  def find_by_dni(dni)
+    row = dataset.first(dni:)
+    load_object(row) unless row.nil?
+  end
+
   protected
 
   def load_object(a_hash)
