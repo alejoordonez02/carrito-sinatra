@@ -76,6 +76,11 @@ Entonces('me avisa que el DNI ya está en uso') do
   expect(cuerpo_respuesta['error']).to eq 'el dni ingresado ya está en uso'
 end
 
+Entonces('me avisa que el mail tiene un formato inválido') do
+  cuerpo_respuesta = JSON.parse(@respuesta.body)
+  expect(cuerpo_respuesta['error']).to eq 'el mail tiene un formato inválido'
+end
+
 Entonces('me avisa que el DNI tiene un formato inválido') do
   cuerpo_respuesta = JSON.parse(@respuesta.body)
   expect(cuerpo_respuesta['error']).to eq 'el dni tiene un formato inválido'
