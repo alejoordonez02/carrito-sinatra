@@ -5,13 +5,11 @@ class RepositorioUsuarios < AbstractRepository
   self.model_class = 'Usuario'
 
   def find_by_mail(mail)
-    row = dataset.first(mail:)
-    load_object(row) unless row.nil?
+    find_by_column(mail:)
   end
 
   def find_by_dni(dni)
-    row = dataset.first(dni:)
-    load_object(row) unless row.nil?
+    find_by_column(dni:)
   end
 
   protected
@@ -25,5 +23,12 @@ class RepositorioUsuarios < AbstractRepository
       mail: usuario.mail,
       dni: usuario.dni
     }
+  end
+
+  private
+
+  def find_by_column(col)
+    row = dataset.first(col)
+    load_object(row) unless row.nil?
   end
 end
