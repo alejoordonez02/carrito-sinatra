@@ -28,8 +28,15 @@ Característica: ABM de usuarios
     Entonces la operación termina en error
     Y me avisa que el mail ya está en uso
 
-  Escenario: user-6 Usuario se crea con dni único
+  Escenario: user-6 Usuario se crea con DNI único
     Dado que existe un usuario con DNI "44480134"
-    Cuando me intento registrar con el dni "44480134"
+    Cuando me intento registrar con el DNI "44480134"
     Entonces la operación termina en error
-    Y me avisa que el dni ya está en uso
+    Y me avisa que el DNI ya está en uso
+
+  @wip
+  Escenario: user-7: DNI inválido
+    Cuando me intento registrar con el DNI “abcde”
+    Entonces la operación termina en error
+    Y me avisa que el DNI tiene un formato inválido
+
