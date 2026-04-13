@@ -65,3 +65,13 @@ Entonces('me avisa que el mail ya está en uso') do
   cuerpo_respuesta = JSON.parse(@respuesta.body)
   expect(cuerpo_respuesta['error']).to eq 'el mail ingresado ya está en uso'
 end
+
+Cuando('me intento registrar con el dni {string}') do |dni|
+  request_body = { mail: 'ricardo@test.com', dni: }.to_json
+  @respuesta = Faraday.post('/usuarios', request_body, { 'Content-Type' => 'application/json' })
+end
+
+Entonces('me avisa que el dni ya está en uso') do
+  cuerpo_respuesta = JSON.parse(@respuesta.body)
+  expect(cuerpo_respuesta['error']).to eq 'el dni ingresado ya está en uso'
+end
