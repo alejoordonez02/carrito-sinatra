@@ -7,8 +7,11 @@ class Sistema
   end
 
   def crear_usuario(mail, dni)
-    usuario_existente = @repositorio_usuarios.find_by_mail(mail)
-    raise UsuarioInvalidoError, 'el mail ingresado ya está en uso' unless usuario_existente.nil?
+    mail_existe = !@repositorio_usuarios.find_by_mail(mail).nil?
+    raise UsuarioInvalidoError, 'el mail ingresado ya está en uso' if mail_existe
+
+    dni_existe = !@repositorio_usuarios.find_by_dni(dni).nil?
+    raise UsuarioInvalidoError, 'el dni ingresado ya está en uso' if dni_existe
 
     usuario = Usuario.new(mail, dni)
     @repositorio_usuarios.save(usuario)
