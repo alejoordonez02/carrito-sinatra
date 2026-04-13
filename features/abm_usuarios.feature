@@ -39,7 +39,6 @@ Característica: ABM de usuarios
     Entonces la operación termina en error
     Y me avisa que el DNI tiene un formato inválido
 
-  @wip
   Escenario: user-8 Mail inválido
     Cuando me intento registrar con el mail "mailinvalido.com"
     Entonces la operación termina en error
