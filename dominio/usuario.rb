@@ -4,7 +4,8 @@ class Usuario
   attr_reader :mail, :dni, :updated_on, :created_on
   attr_accessor :id
 
-  DNI_VALIDO_REGEX = /^(\d)+$/
+  DIGITOS_DNI = 8
+  DNI_VALIDO_REGEX = /^\d{#{DIGITOS_DNI}}$/
 
   def initialize(mail, dni, id = nil)
     raise UsuarioInvalidoError, 'el dni tiene un formato inválido' unless dni.match?(DNI_VALIDO_REGEX)

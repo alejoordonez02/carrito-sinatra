@@ -17,7 +17,7 @@ describe Usuario do
       expect { described_class.new('un@mail.com', 'abcdef', 1) }.to raise_error(UsuarioInvalidoError, 'el dni tiene un formato inválido')
     end
 
-    xit 'debería levantar error si el DNI no tiene 8 dígitos' do
+    it 'debería levantar error si el DNI no tiene 8 dígitos' do
       expect { described_class.new('un@mail.com', '1234567', 1) }.to raise_error(UsuarioInvalidoError, 'el dni tiene un formato inválido')
     end
   end
