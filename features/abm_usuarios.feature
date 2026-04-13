@@ -34,9 +34,8 @@ Característica: ABM de usuarios
     Entonces la operación termina en error
     Y me avisa que el DNI ya está en uso
 
-  @wip
   Escenario: user-7: DNI inválido
-    Cuando me intento registrar con el DNI “abcde”
+    Cuando me intento registrar con el DNI "abcde"
     Entonces la operación termina en error
     Y me avisa que el DNI tiene un formato inválido
 
