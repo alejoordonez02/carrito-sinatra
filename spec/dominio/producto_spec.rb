@@ -32,5 +32,9 @@ describe Producto do
     it 'debería tener nombre no nulo' do
       expect { described_class.new(sku, nil, precio_unitario) }.to raise_error(ProductoInvalidoError, 'el nombre es mandatorio')
     end
+
+    xit 'debería tener precio unitario no nulo' do
+      expect { described_class.new(sku, nombre, nil) }.to raise_error(ProductoInvalidoError, 'el precio unitario es mandatorio')
+    end
   end
 end
