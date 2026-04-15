@@ -1,6 +1,7 @@
 require_relative 'usuario'
 require_relative 'producto'
 require_relative 'errores/usuario_invalido_error'
+require_relative 'errores/producto_invalido_error'
 
 class Sistema
   def initialize(repositorio_usuarios, repositorio_productos)
@@ -21,6 +22,9 @@ class Sistema
   end
 
   def crear_producto(sku, nombre, precio_unitario)
+    sku_existe = !@repositorio_productos.find_by_sku(sku).nil?
+    raise ProductoInvalidoError, 'el sku ingresado ya está en uso' if sku_existe
+
     producto = Producto.new(sku, nombre, precio_unitario)
     @repositorio_productos.save(producto)
     producto

@@ -20,6 +20,7 @@ describe Sistema do
   let(:repositorio_productos_mock) do
     repositorio_productos_mock = instance_double(RepositorioProductos)
     allow(repositorio_productos_mock).to receive(:save)
+    allow(repositorio_productos_mock).to receive(:find_by_sku).and_return(nil)
 
     repositorio_productos_mock
   end
@@ -42,9 +43,9 @@ describe Sistema do
         sistema.crear_producto('123-456-789', 'producto-ejemplo', 123)
       end
 
-      xit 'debería levantar error si el SKU no es único' do
+      it 'debería levantar error si el SKU no es único' do
         allow(repositorio_productos_mock).to receive(:find_by_sku).and_return(instance_double(Producto))
-        expect { sistema.crear_producto(sku, nombre, precio_unitario) }.to raise_error(ProductoInvalidoError, 'el sku ingresado ya está en uso')
+        expect { sistema.crear_producto('123-456-789', 'producto-ejemplo', 123) }.to raise_error(ProductoInvalidoError, 'el sku ingresado ya está en uso')
       end
     end
   end
