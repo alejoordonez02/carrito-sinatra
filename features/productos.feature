@@ -11,3 +11,9 @@ Característica: Operaciones de productos
     Cuando creo un producto sin SKU
     Entonces la operación termina en error
     Y me avisa que el SKU es mandatorio
+
+  @wip
+  Escenario: producto-3: No se puede agregar un producto si no se especifica nombre
+    Cuando creo un producto sin nombre
+    Entonces la operación termina en error
+    Y me avisa que el nombre es mandatorio
