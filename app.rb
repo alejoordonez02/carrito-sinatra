@@ -76,6 +76,13 @@ rescue UsuarioInvalidoError => e
   halt 400, { 'error': e.message }.to_json
 end
 
+post '/productos' do
+  logger.debug("POST /productos: #{@params}")
+  producto = sistema.crear_producto(@params[:sku], @params[:nombre], @params[:precio_unitario])
+  status 201
+  { id: producto.id, sku: producto.sku, nombre: producto.nombre, precio_unitario: producto.precio_unitario }.to_json
+end
+
 get '/openapi.json' do
   status 200
   send_file File.join(__dir__, FILEPATH_RELATIVO_OPENAPI)
