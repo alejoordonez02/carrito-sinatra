@@ -24,5 +24,9 @@ describe Producto do
     it 'debería tener SKU no nulo' do
       expect { described_class.new(nil, 'producto-ejemplo', 123) }.to raise_error(ProductoInvalidoError, 'el sku es mandatorio')
     end
+
+    xit 'debería tener nombre no nulo' do
+      expect { described_class.new('123-456-789', nil, 123) }.to raise_error(ProductoInvalidoError, 'el nombre es mandatorio')
+    end
   end
 end
