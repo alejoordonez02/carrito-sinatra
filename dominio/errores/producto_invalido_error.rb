@@ -1,0 +1,1 @@
+class ProductoInvalidoError < StandardError; end
