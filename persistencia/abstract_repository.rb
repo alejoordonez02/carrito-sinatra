@@ -90,4 +90,9 @@ class AbstractRepository
   def pk_column
     Sequel[self.class.table_name][:id]
   end
+
+  def find_by(col_hash)
+    row = dataset.first(col_hash)
+    load_object(row) unless row.nil?
+  end
 end

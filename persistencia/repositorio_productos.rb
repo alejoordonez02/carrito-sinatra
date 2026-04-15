@@ -6,8 +6,7 @@ class RepositorioProductos < AbstractRepository
   self.model_class = 'Producto'
 
   def find_by_sku(sku)
-    row = dataset.first(sku:)
-    load_object(row) unless row.nil?
+    find_by(sku:)
   end
 
   protected
