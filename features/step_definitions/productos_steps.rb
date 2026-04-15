@@ -16,3 +16,13 @@ Entonces('me avisa que el SKU es mandatorio') do
   cuerpo_respuesta = JSON.parse(@respuesta.body)
   expect(cuerpo_respuesta['error']).to eq 'el sku es mandatorio'
 end
+
+Cuando('creo un producto sin nombre') do
+  cuerpo_respuesta = { sku: '123-456-789', precio_unitario: 1234 }.to_json
+  @respuesta = Faraday.post('/productos', cuerpo_respuesta, { 'Content-Type' => 'application/json' })
+end
+
+Entonces('me avisa que el nombre es mandatorio') do
+  cuerpo_respuesta = JSON.parse(@respuesta.body)
+  expect(cuerpo_respuesta['error']).to eq 'el nombre es mandatorio'
+end
