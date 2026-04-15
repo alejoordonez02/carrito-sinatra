@@ -37,4 +37,13 @@ describe Producto do
       expect { described_class.new(sku, nombre, nil) }.to raise_error(ProductoInvalidoError, 'el precio unitario es mandatorio')
     end
   end
+
+  describe '#==' do
+    xit 'debería saber si es igual a otro' do
+      producto1 = described_class.new(sku, nombre, precio_unitario)
+      producto2 = described_class.new(sku, nombre, precio_unitario)
+
+      expect(producto1).to eq producto2
+    end
+  end
 end
