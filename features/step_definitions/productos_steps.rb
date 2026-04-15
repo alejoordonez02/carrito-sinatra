@@ -6,3 +6,13 @@ Cuando('creo un producto') do
   request_body = { sku: '123-456-789', nombre: 'producto_ejemplo', precio_unitario: 1234 }.to_json
   @response = Faraday.post('/productos', request_body, { 'Content-Type' => 'application/json' })
 end
+
+Cuando('creo un producto sin SKU') do
+  cuerpo_respuesta = { nombre: 'producto_ejemplo', precio_unitario: 1234 }.to_json
+  @respuesta = Faraday.post('/productos', cuerpo_respuesta, { 'Content-Type' => 'application/json' })
+end
+
+Entonces('me avisa que el SKU es mandatorio') do
+  cuerpo_respuesta = JSON.parse(@respuesta.body)
+  expect(cuerpo_respuesta['error']).to eq 'el sku es mandatorio'
+end
