@@ -22,7 +22,6 @@ Característica: Operaciones de productos
     Entonces la operación termina en error
     Y me avisa que el precio unitario es mandatorio
 
-  @wip
   Escenario: producto-5: No se puede agregar producto si el SKU ya está en uso
     Dado que hay un producto con SKU "123-456-456"
     Cuando creo un nuevo producto con SKU "123-456-456"
