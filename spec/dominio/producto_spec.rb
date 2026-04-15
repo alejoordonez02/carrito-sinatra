@@ -1,14 +1,13 @@
 require 'spec_helper'
-# require_relative '../../dominio/producto'
+require_relative '../../dominio/producto'
 
-describe 'Producto' do
+describe Producto do
   describe '#new' do
     # rubocop:disable RSpec/MultipleExpectations
-    xit 'debería crearse con SKU, nombre y precio unitario' do
+    it 'debería crearse con SKU, nombre y precio unitario' do
       producto = described_class.new('123-456-789', 'producto-ejemplo', 123)
 
       expect(producto).to respond_to(:sku, :nombre, :precio_unitario)
-
       expect(producto.sku).to eq '123-456-789'
       expect(producto.nombre).to eq 'producto-ejemplo'
       expect(producto.precio_unitario).to eq 123
