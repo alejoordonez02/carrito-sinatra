@@ -16,3 +16,9 @@ Característica: Operaciones de productos
     Cuando creo un producto sin nombre
     Entonces la operación termina en error
     Y me avisa que el nombre es mandatorio
+
+  @wip
+  Escenario: producto-4: No se puede agregar un producto si no se especifica precio unitario
+    Cuando creo un producto sin precio unitario
+    Entonces la operación termina en error
+    Y me avisa que el precio unitario es mandatorio
