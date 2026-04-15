@@ -5,6 +5,11 @@ class RepositorioProductos < AbstractRepository
   self.table_name = :productos
   self.model_class = 'Producto'
 
+  def find_by_sku(sku)
+    row = dataset.first(sku:)
+    load_object(row) unless row.nil?
+  end
+
   protected
 
   def load_object(a_hash)

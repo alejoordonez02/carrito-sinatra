@@ -4,17 +4,7 @@ require_relative '../../dominio/producto'
 
 describe RepositorioProductos, integration: true do
   let(:repositorio) { described_class.new }
-  let(:producto) do
-    producto = instance_double(Producto)
-    allow(producto).to receive(:sku)
-    allow(producto).to receive(:nombre)
-    allow(producto).to receive(:precio_unitario)
-    allow(producto).to receive(:id)
-    allow(producto).to receive(:updated_on)
-    allow(producto).to receive(:created_on)
-
-    producto
-  end
+  let(:producto) { Producto.new('123-456-789', 'producto-de-ejemplo', 5678) }
 
   it 'deberia guardar y asignar id si el producto es nuevo' do
     allow(producto).to receive(:id).and_return(nil)
@@ -24,8 +14,8 @@ describe RepositorioProductos, integration: true do
     repositorio.save(producto)
   end
 
-  xit 'debería recuperar producto por sku' do
+  it 'debería recuperar producto por sku' do
     repositorio.save(producto)
-    expect(repositorio.find_by_sku(producto.mail)).to eq(producto)
+    expect(repositorio.find_by_sku(producto.sku)).to eq(producto)
   end
 end
