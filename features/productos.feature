@@ -7,7 +7,6 @@ Característica: Operaciones de productos
     Cuando creo un producto
     Entonces se le asigna un id
 
-  @wip
   Escenario: producto-2: No se puede agregar un producto si no se especifica SKU
     Cuando creo un producto sin SKU
     Entonces la operación termina en error
