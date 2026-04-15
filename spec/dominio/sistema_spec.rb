@@ -1,8 +1,11 @@
 require 'spec_helper'
 require_relative '../../dominio/sistema'
 require_relative '../../dominio/usuario'
-require_relative '../../dominio/errores/usuario_invalido_error'
+require_relative '../../dominio/producto'
 require_relative '../../persistencia/repositorio_usuarios'
+require_relative '../../persistencia/repositorio_productos'
+require_relative '../../dominio/errores/usuario_invalido_error'
+require_relative '../../dominio/errores/producto_invalido_error'
 
 describe Sistema do
   let(:repositorio_usuarios_mock) do
@@ -15,7 +18,7 @@ describe Sistema do
     repositorio_usuarios_mock
   end
   let(:repositorio_productos_mock) do
-    repositorio_productos_mock = instance_double(RepositorioUsuarios)
+    repositorio_productos_mock = instance_double(RepositorioProductos)
     allow(repositorio_productos_mock).to receive(:save)
 
     repositorio_productos_mock
@@ -37,6 +40,11 @@ describe Sistema do
       it 'debería guardar el producto en el repositorio' do
         expect(repositorio_productos_mock).to receive(:save)
         sistema.crear_producto('123-456-789', 'producto-ejemplo', 123)
+      end
+
+      xit 'debería levantar error si el SKU no es único' do
+        allow(repositorio_productos_mock).to receive(:find_by_sku).and_return(instance_double(Producto))
+        expect { sistema.crear_producto(sku, nombre, precio_unitario) }.to raise_error(ProductoInvalidoError, 'el sku ingresado ya está en uso')
       end
     end
   end
