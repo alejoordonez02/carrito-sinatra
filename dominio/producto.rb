@@ -7,6 +7,7 @@ class Producto
   def initialize(sku, nombre, precio_unitario, id = nil)
     raise ProductoInvalidoError, 'el sku es mandatorio' if sku.nil?
     raise ProductoInvalidoError, 'el nombre es mandatorio' if nombre.nil?
+    raise ProductoInvalidoError, 'el precio unitario es mandatorio' if precio_unitario.nil?
 
     @sku = sku
     @nombre = nombre
