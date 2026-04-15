@@ -19,4 +19,10 @@ describe Producto do
     producto = described_class.new('123-456-789', 'producto-ejemplo', 123)
     expect(producto).to respond_to(:updated_on, :created_on)
   end
+
+  describe 'validaciones' do
+    xit 'debería tener SKU no nulo' do
+      expect { described_class.new(nil, 'producto-ejemplo', 123) }.to raise_error(ProductoInvalido, 'el SKU es mandatorio')
+    end
+  end
 end
