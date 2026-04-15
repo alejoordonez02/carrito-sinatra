@@ -23,4 +23,9 @@ describe RepositorioProductos, integration: true do
     end
     repositorio.save(producto)
   end
+
+  xit 'debería recuperar producto por sku' do
+    repositorio.save(producto)
+    expect(repositorio.find_by_sku(producto.mail)).to eq(producto)
+  end
 end
