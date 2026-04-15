@@ -1,9 +1,11 @@
 require_relative 'usuario'
+require_relative 'producto'
 require_relative 'errores/usuario_invalido_error'
 
 class Sistema
-  def initialize(repositorio_usuarios)
+  def initialize(repositorio_usuarios, repositorio_productos)
     @repositorio_usuarios = repositorio_usuarios
+    @repositorio_productos = repositorio_productos
   end
 
   def crear_usuario(mail, dni)
@@ -16,6 +18,12 @@ class Sistema
     usuario = Usuario.new(mail, dni)
     @repositorio_usuarios.save(usuario)
     usuario
+  end
+
+  def crear_producto(sku, nombre, precio_unitario)
+    producto = Producto.new(sku, nombre, precio_unitario)
+    @repositorio_productos.save(producto)
+    producto
   end
 
   def usuarios
