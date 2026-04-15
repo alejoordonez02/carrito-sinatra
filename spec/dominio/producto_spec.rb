@@ -39,7 +39,7 @@ describe Producto do
   end
 
   describe '#==' do
-    xit 'debería saber si es igual a otro' do
+    it 'debería saber si es igual a otro' do
       producto1 = described_class.new(sku, nombre, precio_unitario)
       producto2 = described_class.new(sku, nombre, precio_unitario)
 

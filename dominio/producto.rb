@@ -14,4 +14,12 @@ class Producto
     @precio_unitario = precio_unitario
     @id = id
   end
+
+  def ==(other)
+    other.is_a?(Producto) &&
+      @sku == other.sku &&
+      @nombre == other.nombre &&
+      @precio_unitario == other.precio_unitario &&
+      @id == other.id
+  end
 end
