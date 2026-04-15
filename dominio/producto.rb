@@ -1,5 +1,5 @@
 class Producto
-  attr_reader :sku, :nombre, :precio_unitario
+  attr_reader :sku, :nombre, :precio_unitario, :updated_on, :created_on
   attr_accessor :id
 
   def initialize(sku, nombre, precio_unitario, id = nil)

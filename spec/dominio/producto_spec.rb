@@ -15,7 +15,7 @@ describe Producto do
     # rubocop:enable RSpec/MultipleExpectations
   end
 
-  xit 'debería responder a fecha de creación y actualización' do
+  it 'debería responder a fecha de creación y actualización' do
     producto = described_class.new('123-456-789', 'producto-ejemplo', 123)
     expect(producto).to respond_to(:updated_on, :created_on)
   end

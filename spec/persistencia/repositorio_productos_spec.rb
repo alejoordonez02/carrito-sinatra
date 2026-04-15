@@ -1,11 +1,11 @@
 require 'integration_helper'
 require_relative '../../persistencia/repositorio_productos'
+require_relative '../../dominio/producto'
 
 describe RepositorioProductos, integration: true do
   let(:repositorio) { described_class.new }
-  # TODO: cambiar por instance_double cuando Producto exista
   let(:producto) do
-    producto = double('Producto') # rubocop:disable RSpec/VerifiedDoubles
+    producto = instance_double(Producto)
     allow(producto).to receive(:sku)
     allow(producto).to receive(:nombre)
     allow(producto).to receive(:precio_unitario)
