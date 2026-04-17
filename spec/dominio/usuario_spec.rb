@@ -15,6 +15,16 @@ describe Usuario do
     end
   end
 
+  describe '#agregar_producto_a_carrito' do
+    it 'debería poder agregar un producto a su carrito' do
+      usuario = described_class.new('un@mail.com', '12345678', carrito, 1)
+      producto = instance_double(Producto)
+      cantidad = 5
+      expect(carrito).to receive(:agregar_producto).with(producto, cantidad)
+      usuario.agregar_producto_a_carrito(producto, cantidad)
+    end
+  end
+
   describe '#==' do
     it 'debería saber si es igual a otro usuario' do
       usuario1 = described_class.new('un@mail.com', '12345678', carrito, 1)
@@ -36,13 +46,5 @@ describe Usuario do
     it 'debería levantar error si el DNI no tiene 8 dígitos' do
       expect { described_class.new('un@mail.com', '1234567', carrito, 1) }.to raise_error(UsuarioInvalidoError, 'el dni tiene un formato inválido')
     end
-  end
-
-  xit 'debería poder agregar un producto a su carrito' do
-    usuario = describe_class.new('un@mail.com', '1234567', carrito, 1)
-    producto = instance_double(Producto)
-    cantidad = 5
-    expect(carrito).to receive(:agregar_producto).with(producto, cantidad)
-    usuario.agregar_producto_a_carrito(producto, cantidad)
   end
 end

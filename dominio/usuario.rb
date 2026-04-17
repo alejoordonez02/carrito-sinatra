@@ -18,6 +18,10 @@ class Usuario
     @id = id
   end
 
+  def agregar_producto_a_carrito(producto, cantidad)
+    @carrito.agregar_producto(producto, cantidad)
+  end
+
   def ==(other)
     other.is_a?(Usuario) &&
       @mail == other.mail &&
