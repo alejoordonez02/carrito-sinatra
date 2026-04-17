@@ -10,5 +10,12 @@ describe ItemCarrito do
 
       expect(item_carrito.producto).to eq producto_mock
     end
+
+    xit 'debería inicializarse con una cantidad' do
+      cantidad = 5
+      item_carrito = described_class.new(instance_double(Producto), cantidad)
+
+      expect(item_carrito.cantidad).to eq cantidad
+    end
   end
 end
