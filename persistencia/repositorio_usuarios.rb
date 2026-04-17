@@ -24,14 +24,15 @@ class RepositorioUsuarios < AbstractRepository
   protected
 
   def load_object(a_hash)
-    # TODO
-    Usuario.new(a_hash[:mail], a_hash[:dni], Carrito.new, a_hash[:id])
+    carrito = @repositorio_carritos.find_by({ id: a_hash[:carrito_id] })
+    Usuario.new(a_hash[:mail], a_hash[:dni], carrito, a_hash[:id])
   end
 
   def changeset(usuario)
     {
       mail: usuario.mail,
-      dni: usuario.dni
+      dni: usuario.dni,
+      carrito_id: usuario.carrito.id
     }
   end
 end

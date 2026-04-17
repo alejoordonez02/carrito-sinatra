@@ -5,14 +5,20 @@ require_relative '../../persistencia/repositorio_usuarios'
 
 describe RepositorioUsuarios, integration: true do # rubocop:disable RSpec/MultipleMemoizedHelpers
   let(:repositorio_carritos) do
-    repositorio_carritos_mock = instance_double(RepositorioCarritos)
+    repositorio_carritos_mock = double('RepositorioCarritos') # rubocop:disable RSpec/VerifiedDoubles
     allow(repositorio_carritos_mock).to receive(:save)
+    allow(repositorio_carritos_mock).to receive(:find_by)
     repositorio_carritos_mock
   end
   let(:repositorio) { described_class.new(repositorio_carritos) }
   let(:mail) { 'juan@test.com'.freeze }
   let(:dni) { '44480134'.freeze }
-  let(:carrito) { instance_double(Carrito) }
+  let(:carrito) do
+    carrito_mock = instance_double(Carrito)
+    allow(carrito_mock).to receive(:id).and_return(1)
+
+    carrito_mock
+  end
   let(:juan) { Usuario.new(mail, dni, carrito) }
 
   describe '#save' do # rubocop:disable RSpec/MultipleMemoizedHelpers
@@ -49,10 +55,12 @@ describe RepositorioUsuarios, integration: true do # rubocop:disable RSpec/Multi
       expect(repositorio.find_by_dni(juan.dni)).to eq(juan)
     end
 
-    xit 'debería recuperar el carrito del usuario' do
-      expect(repositorio_carritos).to receive(:find)
-      usuario = repositorio.find(juan.id)
-      expect(usuario.carrito).not_to be_nil
+    it 'debería recuperar el carrito del usuario' do
+      repositorio.save(juan)
+      allow(repositorio_carritos).to receive(:find_by).and_return(carrito)
+      expect(repositorio_carritos).to receive(:find_by).with({ id: carrito.id })
+      usuario = repositorio.find_by_dni(juan.dni)
+      expect(usuario.carrito).to eq carrito
     end
   end
 end
