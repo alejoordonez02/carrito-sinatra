@@ -41,7 +41,7 @@ describe Sistema do
         allow(repositorio_productos_mock).to receive(:find_by_sku).and_return(producto_mock)
       end
 
-      xit 'debería agregar un producto al carrito del usuario' do
+      it 'debería agregar un producto al carrito del usuario' do
         expect(usuario_mock).to receive(:agregar_producto_a_carrito).with(producto_mock, 5)
         sistema.agregar_producto_a_carrito_de_usuario('42822515', '123-456-789', 5)
       end

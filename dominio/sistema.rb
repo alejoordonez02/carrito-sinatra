@@ -31,6 +31,14 @@ class Sistema
     producto
   end
 
+  def agregar_producto_a_carrito_de_usuario(dni, sku, cantidad)
+    usuario = @repositorio_usuarios.find_by_dni(dni)
+    producto = @repositorio_productos.find_by_sku(sku)
+
+    usuario.agregar_producto_a_carrito(producto, cantidad)
+    @repositorio_usuarios.save(usuario)
+  end
+
   def usuarios
     @repositorio_usuarios.all
   end
