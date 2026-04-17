@@ -3,6 +3,15 @@ require_relative '../../dominio/usuario'
 require_relative '../../dominio/errores/usuario_invalido_error'
 
 describe Usuario do
+  describe '#initialize' do
+    xit 'debería inicializarse con un carrito' do
+      usuario = described_class.new('un@mail.com', '12345678', 1, double('Carrito')) # rubocop:disable RSpec/VerifiedDoubles
+
+      expect(usuario).to respond_to(:carrito)
+      expect(usuario.carrito).not_to be_nil
+    end
+  end
+
   describe '#==' do
     it 'debería saber si es igual a otro usuario' do
       usuario1 = described_class.new('un@mail.com', '12345678', 1)
