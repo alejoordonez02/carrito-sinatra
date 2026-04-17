@@ -1,12 +1,14 @@
 require 'integration_helper'
 require_relative '../../dominio/usuario'
+require_relative '../../dominio/carrito'
 require_relative '../../persistencia/repositorio_usuarios'
 
 describe RepositorioUsuarios, integration: true do
   let(:repositorio) { described_class.new }
   let(:mail) { 'juan@test.com'.freeze }
   let(:dni) { '44480134'.freeze }
-  let(:juan) { Usuario.new(mail, dni) }
+  let(:carrito) { instance_double(Carrito) }
+  let(:juan) { Usuario.new(mail, dni, carrito) }
 
   it 'deberia guardar y asignar id si el usuario es nuevo' do
     repositorio.save(juan)

@@ -16,7 +16,7 @@ class Sistema
     dni_existe = !@repositorio_usuarios.find_by_dni(dni).nil?
     raise UsuarioInvalidoError, 'el dni ingresado ya está en uso' if dni_existe
 
-    usuario = Usuario.new(mail, dni)
+    usuario = Usuario.new(mail, dni, nil)
     @repositorio_usuarios.save(usuario)
     usuario
   end
