@@ -27,10 +27,9 @@ describe Sistema do
   let(:sistema) { described_class.new(repositorio_usuarios_mock, repositorio_productos_mock) }
 
   describe '#crear_usuario' do
-    xit 'debería crear el usuario con un carrito' do
-      usuario = instance_double(Usuario)
-      expect(usuario).to receive(:carrito=)
-      sistema.crear_usuario(mail, dni)
+    it 'debería crear el usuario con un carrito' do
+      usuario = sistema.crear_usuario('un.mail@cualquiera.com', '12345678')
+      expect(usuario.carrito).not_to be_nil
     end
 
     it 'debería levantar error si el mail no es único' do

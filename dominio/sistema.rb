@@ -1,5 +1,6 @@
 require_relative 'usuario'
 require_relative 'producto'
+require_relative 'carrito'
 require_relative 'errores/usuario_invalido_error'
 require_relative 'errores/producto_invalido_error'
 
@@ -16,7 +17,7 @@ class Sistema
     dni_existe = !@repositorio_usuarios.find_by_dni(dni).nil?
     raise UsuarioInvalidoError, 'el dni ingresado ya está en uso' if dni_existe
 
-    usuario = Usuario.new(mail, dni, nil)
+    usuario = Usuario.new(mail, dni, Carrito.new)
     @repositorio_usuarios.save(usuario)
     usuario
   end
