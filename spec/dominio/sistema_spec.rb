@@ -32,6 +32,21 @@ describe Sistema do
       expect(usuario.carrito).not_to be_nil
     end
 
+    describe '#agregar_producto_a_carrito_de_usuario' do
+      let(:usuario_mock) { instance_double(Usuario) }
+      let(:producto_mock) { instance_double(Producto) }
+
+      before(:each) do
+        allow(repositorio_usuarios_mock).to receive(:find_by_dni).and_return(usuario_mock)
+        allow(repositorio_productos_mock).to receive(:find_by_sku).and_return(producto_mock)
+      end
+
+      xit 'debería agregar un producto al carrito del usuario' do
+        expect(usuario_mock).to receive(:agregar_producto_a_carrito).with(producto_mock, 5)
+        sistema.agregar_producto_a_carrito_de_usuario('42822515', '123-456-789', 5)
+      end
+    end
+
     it 'debería levantar error si el mail no es único' do
       allow(repositorio_usuarios_mock).to receive(:find_by_mail).and_return(instance_double(Usuario))
       expect { sistema.crear_usuario('un.mail@cualquiera.com', '12345678') }.to raise_error(UsuarioInvalidoError, 'el mail ingresado ya está en uso')
