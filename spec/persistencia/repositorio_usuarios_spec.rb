@@ -15,34 +15,38 @@ describe RepositorioUsuarios, integration: true do # rubocop:disable RSpec/Multi
   let(:carrito) { instance_double(Carrito) }
   let(:juan) { Usuario.new(mail, dni, carrito) }
 
-  it 'debería guardar el carrito junto con el usuario' do
-    expect(repositorio_carritos).to receive(:save)
-    repositorio.save(juan)
+  describe '#save' do # rubocop:disable RSpec/MultipleMemoizedHelpers
+    it 'deberia guardar y asignar id si el usuario es nuevo' do
+      repositorio.save(juan)
+      expect(juan.id).not_to be_nil
+    end
+
+    it 'debería guardar el DNI del usuario' do
+      repositorio.save(juan)
+      expect(juan.dni).to eq(dni)
+    end
+
+    it 'debería guardar el carrito junto con el usuario' do
+      expect(repositorio_carritos).to receive(:save)
+      repositorio.save(juan)
+    end
   end
 
-  it 'deberia guardar y asignar id si el usuario es nuevo' do
-    repositorio.save(juan)
-    expect(juan.id).not_to be_nil
-  end
+  describe 'recuperar usuarios' do # rubocop:disable RSpec/MultipleMemoizedHelpers
+    it 'deberia recuperar todos' do
+      cantidad_de_usuarios_iniciales = repositorio.all.size
+      repositorio.save(juan)
+      expect(repositorio.all.size).to be(cantidad_de_usuarios_iniciales + 1)
+    end
 
-  it 'debería guardar el DNI del usuario' do
-    repositorio.save(juan)
-    expect(juan.dni).to eq(dni)
-  end
+    it 'debería recuperar usuario por mail' do
+      repositorio.save(juan)
+      expect(repositorio.find_by_mail(juan.mail)).to eq(juan)
+    end
 
-  it 'deberia recuperar todos' do
-    cantidad_de_usuarios_iniciales = repositorio.all.size
-    repositorio.save(juan)
-    expect(repositorio.all.size).to be(cantidad_de_usuarios_iniciales + 1)
-  end
-
-  it 'debería recuperar usuario por mail' do
-    repositorio.save(juan)
-    expect(repositorio.find_by_mail(juan.mail)).to eq(juan)
-  end
-
-  it 'debería recuperar usuario por dni' do
-    repositorio.save(juan)
-    expect(repositorio.find_by_dni(juan.dni)).to eq(juan)
+    it 'debería recuperar usuario por dni' do
+      repositorio.save(juan)
+      expect(repositorio.find_by_dni(juan.dni)).to eq(juan)
+    end
   end
 end
