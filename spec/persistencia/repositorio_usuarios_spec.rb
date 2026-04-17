@@ -3,15 +3,19 @@ require_relative '../../dominio/usuario'
 require_relative '../../dominio/carrito'
 require_relative '../../persistencia/repositorio_usuarios'
 
-describe RepositorioUsuarios, integration: true do
-  let(:repositorio) { described_class.new }
+describe RepositorioUsuarios, integration: true do # rubocop:disable RSpec/MultipleMemoizedHelpers
+  let(:repositorio_carritos) do
+    repositorio_carritos_mock = instance_double(RepositorioCarritos)
+    allow(repositorio_carritos_mock).to receive(:save)
+    repositorio_carritos_mock
+  end
+  let(:repositorio) { described_class.new(repositorio_carritos) }
   let(:mail) { 'juan@test.com'.freeze }
   let(:dni) { '44480134'.freeze }
   let(:carrito) { instance_double(Carrito) }
   let(:juan) { Usuario.new(mail, dni, carrito) }
 
-  xit 'debería guardar el carrito junto con el usuario' do
-    repositorio_carritos = double('RepositorioCarritos') # rubocop:disable RSpec/VerifiedDoubles
+  it 'debería guardar el carrito junto con el usuario' do
     expect(repositorio_carritos).to receive(:save)
     repositorio.save(juan)
   end

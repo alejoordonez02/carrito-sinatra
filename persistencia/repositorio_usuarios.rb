@@ -4,6 +4,15 @@ class RepositorioUsuarios < AbstractRepository
   self.table_name = :usuarios
   self.model_class = 'Usuario'
 
+  def initialize(repositorio_carritos) # rubocop:disable Lint/MissingSuper
+    @repositorio_carritos = repositorio_carritos
+  end
+
+  def save(usuario)
+    super(usuario)
+    @repositorio_carritos.save(usuario.carrito)
+  end
+
   def find_by_mail(mail)
     find_by(mail:)
   end
