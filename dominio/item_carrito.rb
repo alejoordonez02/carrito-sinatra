@@ -1,7 +1,8 @@
 class ItemCarrito
-  attr_reader :producto
+  attr_reader :producto, :cantidad
 
-  def initialize(producto)
+  def initialize(producto, cantidad)
     @producto = producto
+    @cantidad = cantidad
   end
 end

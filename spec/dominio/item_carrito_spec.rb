@@ -6,12 +6,12 @@ describe ItemCarrito do
   describe '#initialize' do
     it 'debería inicializarse con un producto' do
       producto_mock = instance_double(Producto)
-      item_carrito = described_class.new(producto_mock)
+      item_carrito = described_class.new(producto_mock, 1)
 
       expect(item_carrito.producto).to eq producto_mock
     end
 
-    xit 'debería inicializarse con una cantidad' do
+    it 'debería inicializarse con una cantidad' do
       cantidad = 5
       item_carrito = described_class.new(instance_double(Producto), cantidad)
 
