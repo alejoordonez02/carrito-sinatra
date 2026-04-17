@@ -15,4 +15,9 @@ describe Carrito do
       expect(carrito.productos).to be_empty
     end
   end
+
+  xit 'debería responder a fecha de creación y actualización' do
+    producto = described_class.new(sku, nombre, precio_unitario)
+    expect(producto).to respond_to(:updated_on, :created_on)
+  end
 end
