@@ -10,6 +10,12 @@ describe RepositorioUsuarios, integration: true do
   let(:carrito) { instance_double(Carrito) }
   let(:juan) { Usuario.new(mail, dni, carrito) }
 
+  xit 'debería guardar el carrito junto con el usuario' do
+    repositorio_carritos = double('RepositorioCarritos') # rubocop:disable RSpec/VerifiedDoubles
+    expect(repositorio_carritos).to receive(:save)
+    repositorio.save(juan)
+  end
+
   it 'deberia guardar y asignar id si el usuario es nuevo' do
     repositorio.save(juan)
     expect(juan.id).not_to be_nil
