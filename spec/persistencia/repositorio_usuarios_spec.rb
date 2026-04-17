@@ -48,5 +48,11 @@ describe RepositorioUsuarios, integration: true do # rubocop:disable RSpec/Multi
       repositorio.save(juan)
       expect(repositorio.find_by_dni(juan.dni)).to eq(juan)
     end
+
+    xit 'debería recuperar el carrito del usuario' do
+      expect(repositorio_carritos).to receive(:find)
+      usuario = repositorio.find(juan.id)
+      expect(usuario.carrito).not_to be_nil
+    end
   end
 end
