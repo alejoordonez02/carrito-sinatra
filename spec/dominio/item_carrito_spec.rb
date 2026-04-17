@@ -18,4 +18,13 @@ describe ItemCarrito do
       expect(item_carrito.cantidad).to eq cantidad
     end
   end
+
+  describe '#==' do
+    it 'debería saber si es igual a otro' do
+      producto_mock = instance_double(Producto)
+      item_carrito1 = described_class.new(producto_mock, 5)
+      item_carrito2 = described_class.new(producto_mock, 5)
+      expect(item_carrito1).to eq item_carrito2
+    end
+  end
 end
