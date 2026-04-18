@@ -1,0 +1,29 @@
+Dado('que estoy registrado') do
+  @dni = '44480134'
+  request_body = { mail: 'juan@test.com', dni: @dni }.to_json
+  Faraday.post('/usuarios', request_body, { 'Content-Type' => 'application/json' })
+end
+
+Dado('que mi carrito está vacio') do
+  # Nada que hacer
+end
+
+Cuando('intento agregar {int} productos al carrito') do |cantidad|
+  @sku = '123-456-789'
+  @nombre = 'producto_ejemplo'
+  request_body = { sku: @sku, nombre: @nombre, precio_unitario: 1234 }.to_json
+  Faraday.post('/productos', request_body, { 'Content-Type' => 'application/json' })
+
+  request_body = { sku: @sku, cantidad: }.to_json
+  @respuesta = Faraday.post("/usuarios/#{@dni}/productos", request_body, { 'Content-Type' => 'application/json' })
+end
+
+Entonces('los productos se agregan correctamente al carrito') do
+  expect(@respuesta).to be_succesful
+  expect(cuerpo_respuesta['sku']).to eq @sku
+end
+
+Entonces('mi carrito tiene {int} produtos') do |cantidad|
+  cuerpo_respuesta = JSON.parse(@respuesta.body)
+  expect(cuerpo_respuesta['cantidad']).to eq cantidad
+end
