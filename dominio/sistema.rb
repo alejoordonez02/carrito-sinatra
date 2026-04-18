@@ -36,6 +36,7 @@ class Sistema
     raise UsuarioInvalidoError, 'el usuario no está registrado' if usuario.nil?
 
     producto = @repositorio_productos.find_by_sku(sku)
+    raise ProductoInvalidoError, 'el producto no está registrado' if producto.nil?
 
     item_carrito = usuario.agregar_producto_a_carrito(producto, cantidad)
     @repositorio_usuarios.save(usuario)
