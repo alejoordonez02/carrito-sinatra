@@ -2,9 +2,9 @@
 Característica: Checkout de carrito de usuario
 
   @wip
-  Escenario: promos 3- Aplicar codigo de promoción en checkout
+  Escenario: checkout-1: Checkout de usuario con IVA
       Dado que estoy registrado
       Y que mi carrito cuesta 1000 pesos
       Cuando hago checkout de mi carrito
-      Entonces se me cobran 1000 pesos
+      Entonces ese me cobran 1210 pesos
 
