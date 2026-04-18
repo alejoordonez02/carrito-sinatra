@@ -28,3 +28,17 @@ Entonces('mi carrito tiene {int} produtos') do |cantidad|
   cuerpo_respuesta = JSON.parse(@respuesta.body)
   expect(cuerpo_respuesta['cantidad']).to eq cantidad
 end
+
+Dado('que no estoy registrado') do
+  # no hay que hacer nada
+end
+
+Cuando('intento agregar {int} productos con SKU {string} a mi carrito') do |cantidad, sku|
+  request_body = { sku:, cantidad: }.to_json
+  @respuesta = Faraday.post("/usuarios/#{@dni}/productos", request_body, { 'Content-Type' => 'application/json' })
+end
+
+Entonces('me avisa que no estoy registrado') do
+  cuerpo_respuesta = JSON.parse(@respuesta.body)
+  expect(cuerpo_respuesta['error']).to eq 'el usuario no existe'
+end
