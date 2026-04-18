@@ -82,9 +82,15 @@ describe Sistema do
   end
 
   describe '#checkout_carrito_de_usuario' do
-    let(:usuario_mock) { instance_double(Usuario) }
+    let(:usuario_mock) do
+      usuario_mock = instance_double(Usuario)
+      allow(usuario_mock).to receive(:cambiar_carrito)
+
+      usuario_mock
+    end
     let(:repositorio_usuarios_mock) do
       repositorio_usuarios_mock = instance_double(RepositorioUsuarios)
+      allow(repositorio_usuarios_mock).to receive(:save)
       allow(repositorio_usuarios_mock).to receive(:find_by_dni).and_return(usuario_mock)
 
       repositorio_usuarios_mock
@@ -100,7 +106,7 @@ describe Sistema do
       expect(sistema.checkout_carrito_de_usuario('44480134', nil).total).to eq(200 * iva)
     end
 
-    xit 'debería vaciar el carrito del usuario' do
+    it 'debería vaciar el carrito del usuario' do
       item_carrito_mock = instance_double(ItemCarrito)
       allow(item_carrito_mock).to receive(:precio).and_return(100)
       allow(usuario_mock).to receive(:items_carrito).and_return([item_carrito_mock, item_carrito_mock])
