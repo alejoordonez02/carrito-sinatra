@@ -24,6 +24,10 @@ class Usuario
     item_carrito
   end
 
+  def items_carrito
+    @carrito.items
+  end
+
   def ==(other)
     other.is_a?(Usuario) &&
       @mail == other.mail &&

@@ -49,4 +49,9 @@ describe Usuario do
       expect { described_class.new('un@mail.com', '1234567', carrito, 1) }.to raise_error(UsuarioInvalidoError, 'el dni tiene un formato inválido')
     end
   end
+
+  it 'debería responder a items_carrito' do
+    usuario = described_class.new('un@mail.com', '12345678', carrito, 1)
+    expect(usuario).to respond_to(:items_carrito)
+  end
 end
