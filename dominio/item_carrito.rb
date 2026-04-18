@@ -8,6 +8,14 @@ class ItemCarrito
     @id = id
   end
 
+  def sku
+    @producto.sku
+  end
+
+  def nombre
+    @producto.nombre
+  end
+
   def ==(other)
     @producto == other.producto && @cantidad == other.cantidad
   end

@@ -19,6 +19,25 @@ describe ItemCarrito do
     end
   end
 
+  describe 'validaciones' do
+    let(:sku) { '123-456-789' }
+    let(:nombre) { 'nombre-ejemplo' }
+    let(:producto_mock) do
+      producto_mock = instance_double(Producto)
+      allow(producto_mock).to receive(:sku).and_return(sku)
+      allow(producto_mock).to receive(:nombre).and_return(nombre)
+
+      producto_mock
+    end
+
+    it 'debería responder a sku y nombre' do
+      item_carrito = described_class.new(producto_mock, 5)
+      expect(item_carrito).to respond_to(:sku, :nombre)
+      expect(item_carrito.sku).to eq sku
+      expect(item_carrito.nombre).to eq nombre
+    end
+  end
+
   describe '#==' do
     it 'debería saber si es igual a otro' do
       producto_mock = instance_double(Producto)
