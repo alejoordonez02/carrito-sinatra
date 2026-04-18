@@ -25,8 +25,8 @@ describe RepositorioCarritos, integration: true do
     repositorio.save(carrito)
   end
 
-  xit 'debería guardar y cargar un item junto con el carrito' do
-    carrito = Carrito.new(1)
+  it 'debería guardar y cargar un item junto con el carrito' do
+    carrito = Carrito.new
     carrito.agregar_item(item_carrito_mock)
     repositorio.save(carrito)
     allow(repositorio_items_mock).to receive(:encontrar_todos_con_carrito_id).and_return([item_carrito_mock])

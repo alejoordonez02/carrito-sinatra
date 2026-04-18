@@ -19,8 +19,13 @@ class RepositorioCarritos < AbstractRepository
 
   protected
 
-  def load_object(_a_hash)
-    Carrito.new
+  def load_object(a_hash)
+    carrito = Carrito.new(a_hash[:id])
+    @repositorio_items_carrito.encontrar_todos_con_carrito_id(carrito.id).each do |item|
+      carrito.agregar_item(item)
+    end
+
+    carrito
   end
 
   def changeset(carrito)
