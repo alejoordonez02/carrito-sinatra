@@ -99,5 +99,14 @@ describe Sistema do
       iva = 1.21
       expect(sistema.checkout_carrito_de_usuario('44480134', nil).total).to eq(200 * iva)
     end
+
+    xit 'debería vaciar el carrito del usuario' do
+      item_carrito_mock = instance_double(ItemCarrito)
+      allow(item_carrito_mock).to receive(:precio).and_return(100)
+      allow(usuario_mock).to receive(:items_carrito).and_return([item_carrito_mock, item_carrito_mock])
+
+      expect(usuario_mock).to receive(:cambiar_carrito)
+      sistema.checkout_carrito_de_usuario('44480134', nil)
+    end
   end
 end
