@@ -31,6 +31,7 @@ describe RepositorioItemsCarrito, integration: true do
     before(:each) do
       allow(producto1).to receive(:id)
       allow(producto2).to receive(:id)
+      allow(repositorio_productos_mock).to receive(:find_by).and_return(producto1, producto2)
     end
 
     it 'debería encontrar todos por id de carrito' do
@@ -41,6 +42,16 @@ describe RepositorioItemsCarrito, integration: true do
       items_encontrados = repositorio.encontrar_todos_con_carrito_id(carrito_id)
 
       expect(items_encontrados).to eq items_esperados
+    end
+
+    it 'debería encontrar sólos los items con id de carrito' do
+      item_esperado = ItemCarrito.new(producto1, 5)
+      repositorio.guardar_con_carrito_id(item_esperado, carrito_id)
+      repositorio.guardar_con_carrito_id(ItemCarrito.new(producto2, 2), carrito_id + 1)
+
+      items_encontrados = repositorio.encontrar_todos_con_carrito_id(carrito_id)
+
+      expect(items_encontrados).to eq [item_esperado]
     end
   end
 end
