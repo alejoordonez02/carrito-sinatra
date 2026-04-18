@@ -1,5 +1,5 @@
 Dado('que no hay usuarios registrados') do
-  RepositorioUsuarios.new(RepositorioCarritos.new).delete_all
+  RepositorioUsuarios.new(RepositorioCarritos.new(RepositorioItemsCarrito.new(RepositorioProductos.new))).delete_all
 end
 
 Cuando(/^creo un usuario$/) do

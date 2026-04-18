@@ -18,7 +18,11 @@ configure do
   set :default_content_type, :json
   set :environment, ENV['APP_MODE'].to_sym
   set :views, File.join(__dir__, CARPETA_VISTAS)
-  set :sistema, Sistema.new(RepositorioUsuarios.new(RepositorioCarritos.new), RepositorioProductos.new)
+  repositorio_productos = RepositorioProductos.new
+  repositorio_items_carrito = RepositorioItemsCarrito.new(repositorio_productos)
+  repositorio_carritos = RepositorioCarritos.new(repositorio_items_carrito)
+  repositorio_usuarios = RepositorioUsuarios.new(repositorio_carritos)
+  set :sistema, Sistema.new(repositorio_usuarios, repositorio_productos)
   customer_logger.info('Iniciando sistema...')
 end
 

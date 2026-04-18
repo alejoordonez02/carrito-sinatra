@@ -6,7 +6,7 @@ require_relative '../../persistencia/repositorio_items_carrito'
 
 describe RepositorioCarritos, integration: true do
   let(:repositorio_items_mock) { instance_double(RepositorioItemsCarrito) }
-  let(:repositorio) { described_class.new }
+  let(:repositorio) { described_class.new(repositorio_items_mock) }
 
   it 'deberia guardar y asignar id si el carrito es nuevo' do
     carrito = Carrito.new
@@ -14,7 +14,7 @@ describe RepositorioCarritos, integration: true do
     expect(carrito.id).not_to be_nil
   end
 
-  xit 'debería guardar el los items junto con el carrito' do
+  it 'debería guardar los items junto con el carrito' do
     carrito = Carrito.new
     carrito.agregar_item(instance_double(ItemCarrito))
     expect(repositorio_items_mock).to receive(:guardar_con_carrito_id)
