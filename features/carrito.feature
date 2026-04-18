@@ -15,3 +15,11 @@ Característica: Operaciones de carrito
     Cuando intento agregar 1 productos al carrito
     Entonces la operación termina en error
     Y me avisa que no estoy registrado
+
+  @wip
+  Escenario: carrito-3: No se puede agregar producto no existente
+    Dado que estoy registrado
+    Y que no hay un producto con SKU "1234"
+    Cuando intento agregar 5 productos con SKU "1234" a mi carrito
+    Entonces la operación termina en error
+    Y me avisa que el producto no existe
