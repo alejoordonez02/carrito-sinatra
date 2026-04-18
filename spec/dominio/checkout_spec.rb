@@ -12,6 +12,11 @@ describe Checkout do
       allow(item_mock).to receive(:precio).and_return(100)
     end
 
+    it 'debería responder a #items_carrito' do
+      expect(checkout).to respond_to(:items_carrito)
+      expect(checkout.items_carrito).to eq items
+    end
+
     it 'debería calcular subtotal de una lista de items carrito' do
       expect(checkout.subtotal).to eq 200
     end
