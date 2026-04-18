@@ -1,12 +1,12 @@
 require 'integration_helper'
 require_relative '../../dominio/item_carrito'
-# require_relative '../../persistencia/repositorio_items_carrito'
+require_relative '../../persistencia/repositorio_items_carrito'
 require_relative '../../persistencia/repositorio_productos'
 
-describe 'RepositorioItemsCarrito', integration: true do
+describe RepositorioItemsCarrito, integration: true do
   let(:repositorio) { described_class.new(instance_double(RepositorioProductos)) }
 
-  xit 'debería guardar un item de carrito y asignarle un id' do
+  it 'debería guardar un item de carrito y asignarle un id' do
     producto_mock = instance_double(Producto)
     allow(producto_mock).to receive(:id).and_return(1)
     item_carrito = ItemCarrito.new(producto_mock, 5)

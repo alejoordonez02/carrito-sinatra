@@ -1,9 +1,11 @@
 class ItemCarrito
-  attr_reader :producto, :cantidad
+  attr_reader :carrito_id, :producto, :cantidad
+  attr_accessor :id
 
-  def initialize(producto, cantidad)
+  def initialize(producto, cantidad, id = nil)
     @producto = producto
     @cantidad = cantidad
+    @id = id
   end
 
   def ==(other)
