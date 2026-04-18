@@ -54,4 +54,14 @@ describe Usuario do
     usuario = described_class.new('un@mail.com', '12345678', carrito, 1)
     expect(usuario).to respond_to(:items_carrito)
   end
+
+  it 'debería poder cambiar el carrito' do
+    usuario = described_class.new('un@mail.com', '12345678', carrito, 1)
+    expect(usuario).to respond_to(:cambiar_carrito)
+    carrito_esperado = instance_double(Carrito)
+
+    usuario.cambiar_carrito(carrito_esperado)
+
+    expect(usuario.carrito).to eq carrito_esperado
+  end
 end
