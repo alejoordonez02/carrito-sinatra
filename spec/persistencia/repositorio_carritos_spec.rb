@@ -13,7 +13,7 @@ describe RepositorioCarritos, integration: true do
 
   xit 'debería guardar y cargar un item junto con el carrito' do
     carrito = Carrito.new(1)
-    carrito.agregar_producto(instance_double(Producto), 5)
+    carrito.agregar_item(instance_double(ItemCarrito))
     repositorio.save(carrito)
     carrito_encontrado = repositorio.find(carrito.id)
 

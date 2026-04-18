@@ -19,7 +19,7 @@ class Usuario
   end
 
   def agregar_producto_a_carrito(producto, cantidad)
-    @carrito.agregar_producto(producto, cantidad)
+    @carrito.agregar_item(ItemCarrito.new(producto, cantidad))
   end
 
   def ==(other)

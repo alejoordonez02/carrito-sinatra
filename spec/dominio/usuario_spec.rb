@@ -19,9 +19,11 @@ describe Usuario do
     it 'debería poder agregar un producto a su carrito' do
       usuario = described_class.new('un@mail.com', '12345678', carrito, 1)
       producto = instance_double(Producto)
-      cantidad = 5
-      expect(carrito).to receive(:agregar_producto).with(producto, cantidad)
-      usuario.agregar_producto_a_carrito(producto, cantidad)
+      item_esperado = ItemCarrito.new(producto, 5)
+
+      expect(carrito).to receive(:agregar_item).with(item_esperado)
+
+      usuario.agregar_producto_a_carrito(producto, 5)
     end
   end
 

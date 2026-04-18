@@ -16,13 +16,13 @@ describe Carrito do
     end
   end
 
-  describe '#agregar_producto' do
-    it 'debería poder agregar un producto' do
+  describe '#agregar_item' do
+    it 'debería poder agregar un item' do
       producto_mock = instance_double(Producto)
       cantidad = 5
-      carrito.agregar_producto(producto_mock, cantidad)
-      item_carrito_esperado = ItemCarrito.new(producto_mock, cantidad)
-      expect(carrito.items).to eq [item_carrito_esperado]
+      item_carrito = ItemCarrito.new(producto_mock, cantidad)
+      carrito.agregar_item(item_carrito)
+      expect(carrito.items).to eq [item_carrito]
     end
   end
 

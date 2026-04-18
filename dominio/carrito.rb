@@ -10,7 +10,7 @@ class Carrito
     @items = []
   end
 
-  def agregar_producto(producto, cantidad)
-    @items << ItemCarrito.new(producto, cantidad)
+  def agregar_item(item)
+    @items << item
   end
 end
