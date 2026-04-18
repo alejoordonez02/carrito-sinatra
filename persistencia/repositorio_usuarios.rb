@@ -9,8 +9,8 @@ class RepositorioUsuarios < AbstractRepository
   end
 
   def save(usuario)
-    super(usuario)
     @repositorio_carritos.save(usuario.carrito)
+    super(usuario)
   end
 
   def find_by_mail(mail)

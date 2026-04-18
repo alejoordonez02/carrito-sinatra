@@ -89,6 +89,13 @@ rescue ProductoInvalidoError => e
   halt 400, { 'error': e.message }.to_json
 end
 
+post '/usuarios/:dni/productos' do
+  logger.debug("POST /usuarios/#{@params['dni']}/productos: #{@params}")
+  item_carrito = sistema.agregar_producto_a_carrito_de_usuario(@params['dni'], @params[:sku], @params[:cantidad])
+  status 201
+  { sku: item_carrito.sku, nombre: item_carrito.nombre, cantidad: item_carrito.cantidad }.to_json
+end
+
 get '/openapi.json' do
   status 200
   send_file File.join(__dir__, FILEPATH_RELATIVO_OPENAPI)

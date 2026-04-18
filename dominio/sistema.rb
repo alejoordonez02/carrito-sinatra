@@ -35,8 +35,10 @@ class Sistema
     usuario = @repositorio_usuarios.find_by_dni(dni)
     producto = @repositorio_productos.find_by_sku(sku)
 
-    usuario.agregar_producto_a_carrito(producto, cantidad)
+    item_carrito = usuario.agregar_producto_a_carrito(producto, cantidad)
     @repositorio_usuarios.save(usuario)
+
+    item_carrito
   end
 
   def usuarios

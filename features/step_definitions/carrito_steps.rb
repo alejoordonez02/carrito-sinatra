@@ -19,7 +19,8 @@ Cuando('intento agregar {int} productos al carrito') do |cantidad|
 end
 
 Entonces('los productos se agregan correctamente al carrito') do
-  expect(@respuesta).to be_succesful
+  expect(@respuesta.status).to eq 201
+  cuerpo_respuesta = JSON.parse(@respuesta.body)
   expect(cuerpo_respuesta['sku']).to eq @sku
 end
 

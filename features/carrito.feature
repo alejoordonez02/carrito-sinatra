@@ -1,7 +1,6 @@
 # language: es
 Característica: Operaciones de carrito
 
-  @wip
   Escenario: carrito-1: Agregar un producto al carrito
     Dado que estoy registrado
     Y que mi carrito está vacio
