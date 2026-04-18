@@ -1,7 +1,7 @@
 Dado('que mi carrito cuesta {float} pesos') do |precio|
   @cantidad = 2
   @sku = '123-456-789'
-  cuerpo_request = { sku: @sku, nombre: 'producto_ejemplo', precio_unitario: precio / cantidad }.to_json
+  cuerpo_request = { sku: @sku, nombre: 'producto_ejemplo', precio_unitario: precio / @cantidad }.to_json
   Faraday.post('/productos', cuerpo_request, { 'Content-Type' => 'application/json' })
 
   request_body = { sku: @sku, cantidad: @cantidad }.to_json

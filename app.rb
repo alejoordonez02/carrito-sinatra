@@ -98,6 +98,15 @@ rescue UsuarioInvalidoError, ProductoInvalidoError => e
   halt 400, { 'error': e.message }.to_json
 end
 
+get '/usuarios/:dni/productos' do
+  logger.debug("GET /usuarios/#{@params['dni']}/productos: #{@params}")
+  checkout = sistema.checkout_carrito_de_usuario(@params['dni'], @params[:codigopromo])
+  items = []
+  checkout.items_carrito.map { |item| items << { sku: item.sku, nombre: item.nombre, cantidad: item.cantidad } }
+  status 200
+  { carrito: items, subtotal: checkout.subtotal, total: checkout.total }.to_json
+end
+
 get '/openapi.json' do
   status 200
   send_file File.join(__dir__, FILEPATH_RELATIVO_OPENAPI)
