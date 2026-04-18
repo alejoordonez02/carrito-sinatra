@@ -33,6 +33,8 @@ class Sistema
 
   def agregar_producto_a_carrito_de_usuario(dni, sku, cantidad)
     usuario = @repositorio_usuarios.find_by_dni(dni)
+    raise UsuarioInvalidoError, 'el usuario no está registrado' if usuario.nil?
+
     producto = @repositorio_productos.find_by_sku(sku)
 
     item_carrito = usuario.agregar_producto_a_carrito(producto, cantidad)

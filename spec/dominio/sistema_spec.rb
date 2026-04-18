@@ -45,6 +45,11 @@ describe Sistema do
         expect(usuario_mock).to receive(:agregar_producto_a_carrito).with(producto_mock, 5)
         sistema.agregar_producto_a_carrito_de_usuario('42822515', '123-456-789', 5)
       end
+
+      it 'debería levantar error si el usuario no existe' do
+        allow(repositorio_usuarios_mock).to receive(:find_by_dni).and_return(nil)
+        expect { sistema.agregar_producto_a_carrito_de_usuario('12345678', '123-456-789', 5) }.to raise_error(UsuarioInvalidoError, 'el usuario no está registrado')
+      end
     end
 
     it 'debería levantar error si el mail no es único' do
