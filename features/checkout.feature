@@ -8,7 +8,6 @@ Característica: Checkout de carrito de usuario
       Cuando hago checkout de mi carrito
       Entonces se me cobran 1210 pesos
 
-  @wip
   Escenario: checkout-2: Checkout vacía el carrito
     Dado que tengo un carrito con productos
     Cuando hago checkout de mi carrito
