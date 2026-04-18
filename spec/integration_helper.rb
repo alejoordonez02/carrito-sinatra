@@ -18,9 +18,8 @@ RSpec.configure do |config|
     repositorio_carritos = RepositorioCarritos.new(repositorio_items_carrito)
     repositorio_usuarios = RepositorioUsuarios.new(repositorio_carritos)
 
-    # TODO: estos delete hay que hacerlos pero ahora está molestando la fk
-    # repositorio_items_carrito.delete_all
-    # repositorio_carritos.delete_all
+    repositorio_items_carrito.delete_all
+    repositorio_carritos.delete_all
     repositorio_usuarios.delete_all
     repositorio_productos.delete_all
   end

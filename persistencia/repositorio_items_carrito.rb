@@ -22,6 +22,10 @@ class RepositorioItemsCarrito < AbstractRepository
     item_carrito
   end
 
+  def encontrar_todos_con_carrito_id(carrito_id)
+    load_collection dataset.where(carrito_id:).all
+  end
+
   protected
 
   def load_object(a_hash)
