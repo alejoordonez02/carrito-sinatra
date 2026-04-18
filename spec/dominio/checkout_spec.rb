@@ -16,7 +16,7 @@ describe Checkout do
       expect(checkout.subtotal).to eq 200
     end
 
-    xit 'el total debería tener en cuenta el IVA' do
+    it 'el total debería tener en cuenta el IVA' do
       iva = 1.21
       expect(checkout.total).to eq 200 * iva
     end
