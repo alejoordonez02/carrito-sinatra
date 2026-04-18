@@ -13,4 +13,10 @@ class Carrito
   def agregar_item(item)
     @items << item
   end
+
+  def ==(other)
+    other.is_a?(Carrito) &&
+      @completado == other.completado &&
+      @items == other.items
+  end
 end

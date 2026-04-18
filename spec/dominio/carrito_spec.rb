@@ -42,7 +42,7 @@ describe Carrito do
       end
     end
 
-    xit 'debería saber si es igual a otro' do
+    it 'debería saber si es igual a otro' do
       expect(carrito1).to eq carrito2
     end
   end
