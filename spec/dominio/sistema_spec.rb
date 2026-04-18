@@ -2,6 +2,7 @@ require 'spec_helper'
 require_relative '../../dominio/sistema'
 require_relative '../../dominio/usuario'
 require_relative '../../dominio/producto'
+require_relative '../../dominio/item_carrito'
 require_relative '../../persistencia/repositorio_usuarios'
 require_relative '../../persistencia/repositorio_productos'
 require_relative '../../dominio/errores/usuario_invalido_error'
@@ -77,6 +78,26 @@ describe Sistema do
         allow(repositorio_productos_mock).to receive(:find_by_sku).and_return(instance_double(Producto))
         expect { sistema.crear_producto('123-456-789', 'producto-ejemplo', 123) }.to raise_error(ProductoInvalidoError, 'el sku ingresado ya está en uso')
       end
+    end
+  end
+
+  describe '#checkout_carrito_de_usuario' do
+    let(:usuario_mock) { instance_double(Usuario) }
+    let(:repositorio_usuarios_mock) do
+      repositorio_usuarios_mock = instance_double(RepositorioUsuarios)
+      allow(repositorio_usuarios_mock).to receive(:find_by_dni).and_return(usuario_mock)
+
+      repositorio_usuarios_mock
+    end
+
+    xit 'debería procesar el checkout del usuario' do
+      item_carrito_mock = instance_double(ItemCarrito)
+      allow(item_carrito_mock).to receive(:precio).and_return(100)
+
+      allow(usuario_mock).to receive(:items_carrito).and_return([item_carrito_mock, item_carrito_mock])
+
+      iva = 1.21
+      expect(sistema.checkout_carrito_de_usuario(dni, nil).total).to eq(200 * iva)
     end
   end
 end
