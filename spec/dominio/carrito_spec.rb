@@ -30,4 +30,20 @@ describe Carrito do
     carrito = described_class.new
     expect(carrito).to respond_to(:updated_on, :created_on)
   end
+
+  describe '#==' do
+    let(:carrito1) { described_class.new }
+    let(:carrito2) { described_class.new }
+
+    before(:each) do
+      [carrito1, carrito2].each do |carrito|
+        producto = Producto.new('123', 'ejemplo', 100.0, 1)
+        carrito.agregar_item(ItemCarrito.new(producto, 2))
+      end
+    end
+
+    xit 'debería saber si es igual a otro' do
+      expect(carrito1).to eq carrito2
+    end
+  end
 end
