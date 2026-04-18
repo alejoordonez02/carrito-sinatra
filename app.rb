@@ -94,7 +94,7 @@ post '/usuarios/:dni/productos' do
   item_carrito = sistema.agregar_producto_a_carrito_de_usuario(@params['dni'], @params[:sku], @params[:cantidad])
   status 201
   { sku: item_carrito.sku, nombre: item_carrito.nombre, cantidad: item_carrito.cantidad }.to_json
-rescue UsuarioInvalidoError => e
+rescue UsuarioInvalidoError, ProductoInvalidoError => e
   halt 400, { 'error': e.message }.to_json
 end
 

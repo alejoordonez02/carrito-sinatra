@@ -16,7 +16,6 @@ Característica: Operaciones de carrito
     Entonces la operación termina en error
     Y me avisa que no estoy registrado
 
-  @wip
   Escenario: carrito-3: No se puede agregar producto no existente
     Dado que estoy registrado
     Y que no hay un producto con SKU "1234"

@@ -51,5 +51,5 @@ end
 
 Entonces('me avisa que el producto no existe') do
   cuerpo_respuesta = JSON.parse(@respuesta.body)
-  expect(cuerpo_respuesta['error']).to eq 'el sku de producto no está registrado'
+  expect(cuerpo_respuesta['error']).to eq 'el producto no está registrado'
 end
