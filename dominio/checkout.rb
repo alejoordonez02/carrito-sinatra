@@ -1,0 +1,7 @@
+class Checkout
+  attr_reader :subtotal
+
+  def initialize(items_carrito, _promo)
+    @subtotal = items_carrito.map(&:precio).sum
+  end
+end
