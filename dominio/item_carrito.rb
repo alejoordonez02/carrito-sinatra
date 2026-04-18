@@ -16,6 +16,10 @@ class ItemCarrito
     @producto.nombre
   end
 
+  def precio
+    @producto.precio_unitario * @cantidad
+  end
+
   def ==(other)
     @producto == other.producto && @cantidad == other.cantidad
   end

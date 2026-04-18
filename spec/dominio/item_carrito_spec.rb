@@ -38,6 +38,23 @@ describe ItemCarrito do
     end
   end
 
+  describe '#precio' do
+    let(:precio_unitario) { 50 }
+    let(:producto_mock) do
+      producto_mock = instance_double(Producto)
+      allow(producto_mock).to receive(:precio_unitario).and_return(precio_unitario)
+
+      producto_mock
+    end
+
+    it 'debería calcular el precio unitario por la cantidad' do
+      cantidad = 5
+      item_carrito = described_class.new(producto_mock, cantidad)
+
+      expect(item_carrito.precio).to eq 250
+    end
+  end
+
   describe '#==' do
     it 'debería saber si es igual a otro' do
       producto_mock = instance_double(Producto)
