@@ -25,6 +25,9 @@ describe Sistema do
 
     repositorio_productos_mock
   end
+  # TODO: cambiar por instance_double cuando exista RepositorioPromos
+  let(:repositorio_promos_mock) { double('RepositorioPromos') } # rubocop:disable RSpec/VerifiedDoubles
+  # let(:sistema) { described_class.new(repositorio_usuarios_mock, repositorio_productos_mock, repositorio_promos_mock) }
   let(:sistema) { described_class.new(repositorio_usuarios_mock, repositorio_productos_mock) }
 
   describe '#crear_usuario' do
@@ -33,7 +36,7 @@ describe Sistema do
       expect(usuario.carrito).not_to be_nil
     end
 
-    describe '#agregar_producto_a_carrito_de_usuario' do
+    describe '#agregar_producto_a_carrito_de_usuario' do # rubocop:disable RSpec/MultipleMemoizedHelpers
       let(:usuario_mock) { instance_double(Usuario) }
       let(:producto_mock) { instance_double(Producto) }
 
@@ -113,6 +116,24 @@ describe Sistema do
 
       expect(usuario_mock).to receive(:cambiar_carrito)
       sistema.checkout_carrito_de_usuario('44480134', nil)
+    end
+  end
+
+  describe '#crear_promo' do # rubocop:disable RSpec/MultipleMemoizedHelpers
+    let(:codigo_promo) { 'codigo_test' }
+    let(:descuento) { 20 }
+
+    before(:each) do
+      allow(repositorio_promos_mock).to receive(:save)
+    end
+
+    xit 'debería guardar la promo' do
+      expect(repositorio_promos_mock).to receive(:save).with do |promo|
+        expect(promo.codigo).to eq codigo_promo
+        expect(promo.descuento).to eq codigo_promo
+      end
+
+      sistema.crear_promo(codigo_promo, descuento)
     end
   end
 end
