@@ -90,14 +90,14 @@ describe Sistema do
       repositorio_usuarios_mock
     end
 
-    xit 'debería procesar el checkout del usuario' do
+    it 'debería procesar el checkout del usuario' do
       item_carrito_mock = instance_double(ItemCarrito)
       allow(item_carrito_mock).to receive(:precio).and_return(100)
 
       allow(usuario_mock).to receive(:items_carrito).and_return([item_carrito_mock, item_carrito_mock])
 
       iva = 1.21
-      expect(sistema.checkout_carrito_de_usuario(dni, nil).total).to eq(200 * iva)
+      expect(sistema.checkout_carrito_de_usuario('44480134', nil).total).to eq(200 * iva)
     end
   end
 end

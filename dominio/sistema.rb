@@ -44,6 +44,12 @@ class Sistema
     item_carrito
   end
 
+  def checkout_carrito_de_usuario(dni, _codigo_promo)
+    usuario = @repositorio_usuarios.find_by_dni(dni)
+
+    Checkout.new(usuario.items_carrito, nil)
+  end
+
   def usuarios
     @repositorio_usuarios.all
   end
