@@ -29,3 +29,13 @@ Entonces('la promoción se crea exitosamente') do
   expect(cuerpo_respuesta['codigo']).to eq(@codigo)
   expect(cuerpo_respuesta['descuento']).to eq(@descuento)
 end
+
+Dado('que existe una promoción con el codigo {string}') do |codigo|
+  cuerpo_peticion = { codigo:, descuento: 60 }.to_json
+  @respuesta = Faraday.post('/promos', cuerpo_peticion, { 'Content-Type' => 'application/json' })
+end
+
+Entonces('me avisa que el codigo de promoción ya esta usado') do
+  cuerpo_respuesta = JSON.parse(@respuesta.body)
+  expect(cuerpo_respuesta['error']).to eq 'el código de promo ingresado ya está en uso'
+end
