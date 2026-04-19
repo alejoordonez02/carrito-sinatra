@@ -11,4 +11,8 @@ class Promo
   def aplicar_descuento(valor)
     (valor * (100 - @descuento)) / 100
   end
+
+  def ==(other)
+    @codigo == other.codigo && @descuento == other.descuento
+  end
 end
