@@ -50,10 +50,11 @@ class Sistema
     item_carrito
   end
 
-  def checkout_carrito_de_usuario(dni, _codigo_promo)
+  def checkout_carrito_de_usuario(dni, codigo_promo)
     usuario = @repositorio_usuarios.find_by_dni(dni)
+    promo = @repositorio_promos.find_by_codigo(codigo_promo)
 
-    checkout = Checkout.new(usuario.items_carrito, nil)
+    checkout = Checkout.new(usuario.items_carrito, promo)
 
     usuario.cambiar_carrito(Carrito.new)
     @repositorio_usuarios.save(usuario)

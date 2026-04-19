@@ -27,7 +27,11 @@ describe Sistema do
 
     repositorio_productos_mock
   end
-  let(:repositorio_promos_mock) { instance_double(RepositorioPromos) }
+  let(:repositorio_promos_mock) do
+    repositorio_promos_mock = instance_double(RepositorioPromos)
+    allow(repositorio_promos_mock).to receive(:find_by_codigo)
+    repositorio_promos_mock
+  end
   let(:sistema) { described_class.new(repositorio_usuarios_mock, repositorio_productos_mock, repositorio_promos_mock) }
 
   describe '#crear_usuario' do
@@ -115,12 +119,12 @@ describe Sistema do
       sistema.checkout_carrito_de_usuario('44480134', nil)
     end
 
-    xit 'debería aplicar promo si existe' do
+    it 'debería aplicar promo si existe' do
       promo = Promo.new('codigo-ejemplo', 70)
       allow(repositorio_promos_mock).to receive(:find_by_codigo).and_return(promo)
 
-      checkout = sistema.checkout_carrito_de_usuario('44480134', promo)
-      expect(checkout.total).to eq 84.7
+      checkout = sistema.checkout_carrito_de_usuario('44480134', 'codigo-ejemplo')
+      expect(checkout.total).to eq 72.6
     end
   end
 
