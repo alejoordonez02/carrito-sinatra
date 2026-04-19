@@ -10,4 +10,13 @@ describe RepositorioPromos, integration: true do
     repositorio.save(promo)
     expect(promo.id).not_to be_nil
   end
+
+  xit 'debería encontrar una promo por código' do
+    codigo = 'codigo-ejemplo'
+    promo_esperada = Promo.new(codigo, 20)
+    repositorio.save(promo_esperada)
+
+    promo_encontrada repositorio.find_by_codigo(codigo)
+    expect(promo_encontrada).to eq promo_esperada
+  end
 end
