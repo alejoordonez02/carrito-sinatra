@@ -37,5 +37,5 @@ end
 
 Entonces('me avisa que el codigo de promoción ya esta usado') do
   cuerpo_respuesta = JSON.parse(@respuesta.body)
-  expect(cuerpo_respuesta['error']).to eq 'el código de promo ingresado ya está en uso'
+  expect(cuerpo_respuesta['error']).to eq 'el código de promo ya está en uso'
 end

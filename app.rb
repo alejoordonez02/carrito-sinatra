@@ -113,6 +113,8 @@ post '/promos' do
   promo = sistema.crear_promo(@params[:codigo], @params[:descuento])
   status 201
   { id: promo.id, codigo: promo.codigo, descuento: promo.descuento }.to_json
+rescue PromoInvalidaError => e
+  halt 400, { 'error': e.message }.to_json
 end
 
 get '/openapi.json' do

@@ -15,7 +15,6 @@ Característica: Promos para el carrito
       Cuando hago checkout de mi carrito usando el codigo "promo1"
       Entonces se me cobran 968 pesos
 
-  @wip
   Escenario: promos-3: Codigo de promoción ya usado
     Dado que existe una promoción con el codigo "promo1"
     Cuando agrego una promoción con el codigo "promo1"
