@@ -22,5 +22,6 @@ RSpec.configure do |config|
     repositorio_carritos.delete_all
     repositorio_usuarios.delete_all
     repositorio_productos.delete_all
+    RepositorioPromos.new.delete_all
   end
 end
