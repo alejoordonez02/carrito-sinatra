@@ -1,138 +1,404 @@
 {
-    "openapi": "3.0.0",
-    "servers": [
-        {
-            "url": "http://0.0.0.0:3000",
-            "description": ""
-        },
-        {
-            "url": "https://api.9521.com.ar/NOMBRE_EQUIPO-test",
-            "description": ""
-        },
-        {
-            "url": "https://api.9521.com.ar/NOMBRE_EQUIPO-prod",
-            "description": ""
-        }
-    ],
-    "info": {
-        "description": "Swagger para la OpenAPI del servidor REST",
-        "version": "0.0.8",
-        "title": "Servidor REST",
-        "termsOfService": "",
-        "contact": {
-            "email": ""
-        }
+  "openapi": "3.0.0",
+  "servers": [
+    {
+      "url": "/",
+      "description": ""
     },
-    "tags": [
-        {
-            "name": "usuarios",
-            "description": "Operaciones sobre las usuarios"
-        }
-    ],
-    "paths": {
-        "/usuarios": {
-            "post": {
-                "summary": "Crear nuevo usuario",
-                "description": "Crear nuevo usuario",
-                "parameters": [],
-                "operationId": "Crear usuario",
-                "responses": {
-                    "201": {
-                        "description": "Creación exitosa",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Response201CrearUsuario"
-                                }
-                            }
-                        }
-                    }
-                },
-                "tags": [
-                    "usuarios"
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/RequestCrearUsuario"
-                            }
-                        }
-                    },
-                    "required": true
+    {
+      "url": "http://localhost:3000",
+      "description": ""
+    },
+    {
+      "url": "https://api.9521.com.ar/NOMBRE_EQUIPO-test",
+      "description": ""
+    },
+    {
+      "url": "https://api.9521.com.ar/NOMBRE_EQUIPO-prod",
+      "description": ""
+    }
+  ],
+  "info": {
+    "description": "Swagger para la OpenAPI del servidor REST",
+    "version": "0.0.8",
+    "title": "Servidor REST",
+    "termsOfService": "",
+    "contact": {
+      "email": ""
+    }
+  },
+  "tags": [
+    {
+      "name": "usuarios",
+      "description": "Operaciones sobre las usuarios"
+    }
+  ],
+  "paths": {
+    "/usuarios": {
+      "post": {
+        "summary": "Crear nuevo usuario",
+        "description": "Crear nuevo usuario",
+        "parameters": [],
+        "operationId": "Crear usuario",
+        "responses": {
+          "201": {
+            "description": "Creación exitosa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response201CrearUsuario"
                 }
-            },
-            "get": {
-                "summary": "Obtener todos los usuarios",
-                "description": "Obtener todos los usuarios",
-                "parameters": [],
-                "operationId": "Obtener todos los usuarios",
-                "responses": {
-                    "200": {
-                        "description": "Todos traídos exitosamente",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Response200TodosUsuarios"
-                                }
-                            }
-                        }
-                    }
-                },
-                "tags": [
-                    "usuarios"
-                ]
+              }
             }
-        }
-    },
-    "components": {
-        "schemas": {
-            "RequestCrearUsuario": {
-                "type": "object",
-                "properties": {
-                    "mail": {
-                        "type": "string",
-                        "example": "juan.perez@mail.com"
-                    }
-                },
-                "required": [
-                    "mail"
-                ]
-            },
-            "Response201CrearUsuario": {
-                "type": "object",
-                "properties": {
-                    "id": {
-                        "type": "string",
-                        "example": 1
-                    },
-                    "mail": {
-                        "type": "string",
-                        "example": "juan.perez@mail.com"
-                    }
-                }
-            },
-            "Response200TodosUsuarios": {
-                "type": "array",
-                "items": {
-                    "type": "object",
-                    "properties": {
-                        "id": {
-                            "type": "integer",
-                            "example": 1
-                        },
-                        "mail": {
-                            "type": "string",
-                            "example": "juan.perez@mail.com"
-                        }
-                    }
-                }
-            }
+          }
         },
-        "requestBodies": {},
-        "securitySchemes": {},
-        "links": {},
-        "callbacks": {}
+        "tags": ["usuarios"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestCrearUsuario"
+              }
+            }
+          },
+          "required": true
+        }
+      },
+      "get": {
+        "summary": "Obtener todos los usuarios",
+        "description": "Obtener todos los usuarios",
+        "parameters": [],
+        "operationId": "Obtener todos los usuarios",
+        "responses": {
+          "200": {
+            "description": "Todos traídos exitosamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response200TodosUsuarios"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["usuarios"]
+      }
     },
-    "security": []
+    "/productos": {
+      "post": {
+        "summary": "Crear nuevo producto",
+        "description": "Agrega un producto al sistema",
+        "operationId": "CrearProducto",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestCrearProducto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Creación exitosa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response201CrearProducto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error de validación"
+          }
+        }
+      }
+    },
+    "/usuarios/{dni}/productos": {
+      "post": {
+        "summary": "Agregar producto al carrito",
+        "description": "Añade un producto al carrito de un usuario específico",
+        "operationId": "AgregarProductoCarrito",
+        "parameters": [
+          {
+            "name": "dni",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestAgregarProducto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Producto agregado exitosamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response201AgregarProducto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error al agregar producto"
+          }
+        }
+      },
+      "get": {
+        "summary": "Obtener checkout del carrito",
+        "description": "Devuelve el carrito y sus totales para el usuario",
+        "operationId": "CheckoutCarrito",
+        "parameters": [
+          {
+            "name": "dni",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "codigopromo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Checkout obtenido exitosamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response200Checkout"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/promos": {
+      "post": {
+        "summary": "Crear nueva promoción",
+        "description": "Agrega una nueva promo al sistema",
+        "operationId": "CrearPromo",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestCrearPromo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Promoción creada exitosamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response201CrearPromo"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "RequestCrearUsuario": {
+        "type": "object",
+        "properties": {
+          "mail": {
+            "type": "string",
+            "example": "juan.perez@mail.com"
+          },
+          "dni": {
+            "type": "string",
+            "example": "12345678"
+          }
+        },
+        "required": ["mail", "dni"]
+      },
+      "Response201CrearUsuario": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "mail": {
+            "type": "string",
+            "example": "juan.perez@mail.com"
+          },
+          "dni": {
+            "type": "string",
+            "example": "12345678"
+          }
+        }
+      },
+      "Response200TodosUsuarios": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "example": 1
+            },
+            "mail": {
+              "type": "string",
+              "example": "juan.perez@mail.com"
+            },
+            "dni": {
+              "type": "string",
+              "example": "12345678"
+            }
+          }
+        }
+      },
+      "RequestCrearProducto": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "precio_unitario": {
+            "type": "number",
+            "format": "float"
+          }
+        },
+        "required": ["sku", "nombre", "precio_unitario"]
+      },
+      "Response201CrearProducto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "precio_unitario": {
+            "type": "number",
+            "format": "float"
+          }
+        }
+      },
+      "RequestAgregarProducto": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string"
+          },
+          "cantidad": {
+            "type": "integer"
+          }
+        },
+        "required": ["sku", "cantidad"]
+      },
+      "Response201AgregarProducto": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "cantidad": {
+            "type": "integer"
+          }
+        }
+      },
+      "Response200Checkout": {
+        "type": "object",
+        "properties": {
+          "carrito": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "nombre": {
+                  "type": "string"
+                },
+                "cantidad": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "subtotal": {
+            "type": "number",
+            "format": "float"
+          },
+          "total": {
+            "type": "number",
+            "format": "float"
+          }
+        }
+      },
+      "RequestCrearPromo": {
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "string"
+          },
+          "descuento": {
+            "type": "number",
+            "format": "float"
+          }
+        },
+        "required": ["codigo", "descuento"]
+      },
+      "Response201CrearPromo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "codigo": {
+            "type": "string"
+          },
+          "descuento": {
+            "type": "number",
+            "format": "float"
+          }
+        }
+      }
+    },
+    "requestBodies": {},
+    "securitySchemes": {},
+    "links": {},
+    "callbacks": {}
+  },
+  "security": []
 }
