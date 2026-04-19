@@ -1,0 +1,1 @@
+class PromoInvalidaError < StandardError; end

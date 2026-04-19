@@ -9,6 +9,7 @@ require_relative '../../persistencia/repositorio_productos'
 require_relative '../../persistencia/repositorio_promos'
 require_relative '../../dominio/errores/usuario_invalido_error'
 require_relative '../../dominio/errores/producto_invalido_error'
+require_relative '../../dominio/errores/promo_invalida_error'
 
 describe Sistema do
   let(:repositorio_usuarios_mock) do
@@ -143,6 +144,11 @@ describe Sistema do
       end
 
       sistema.crear_promo(codigo_promo, descuento)
+    end
+
+    it 'debería levantar error si el código de promo ya está en uso' do
+      allow(repositorio_promos_mock).to receive(:find_by_codigo).and_return(instance_double(Promo))
+      expect { sistema.crear_promo('un-código', 20) }.to raise_error(PromoInvalidaError, 'el código de promo ya está en uso')
     end
   end
 end

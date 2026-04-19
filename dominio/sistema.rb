@@ -3,6 +3,7 @@ require_relative 'producto'
 require_relative 'carrito'
 require_relative 'errores/usuario_invalido_error'
 require_relative 'errores/producto_invalido_error'
+require_relative 'errores/promo_invalida_error'
 
 class Sistema
   def initialize(repositorio_usuarios, repositorio_productos, repositorio_promos)
@@ -33,6 +34,9 @@ class Sistema
   end
 
   def crear_promo(codigo, descuento)
+    promo_existe = !@repositorio_promos.find_by_codigo(codigo).nil?
+    raise PromoInvalidaError, 'el código de promo ya está en uso' if promo_existe
+
     promo = Promo.new(codigo, descuento)
     @repositorio_promos.save(promo)
   end
