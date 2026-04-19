@@ -25,10 +25,8 @@ describe Sistema do
 
     repositorio_productos_mock
   end
-  # TODO: cambiar por instance_double cuando exista RepositorioPromos
-  let(:repositorio_promos_mock) { double('RepositorioPromos') } # rubocop:disable RSpec/VerifiedDoubles
-  # let(:sistema) { described_class.new(repositorio_usuarios_mock, repositorio_productos_mock, repositorio_promos_mock) }
-  let(:sistema) { described_class.new(repositorio_usuarios_mock, repositorio_productos_mock) }
+  let(:repositorio_promos_mock) { instance_double(RepositorioPromos) }
+  let(:sistema) { described_class.new(repositorio_usuarios_mock, repositorio_productos_mock, repositorio_promos_mock) }
 
   describe '#crear_usuario' do
     it 'debería crear el usuario con un carrito' do
@@ -127,10 +125,10 @@ describe Sistema do
       allow(repositorio_promos_mock).to receive(:save)
     end
 
-    xit 'debería guardar la promo' do
-      expect(repositorio_promos_mock).to receive(:save).with do |promo|
+    it 'debería guardar la promo' do
+      expect(repositorio_promos_mock).to receive(:save) do |promo|
         expect(promo.codigo).to eq codigo_promo
-        expect(promo.descuento).to eq codigo_promo
+        expect(promo.descuento).to eq descuento
       end
 
       sistema.crear_promo(codigo_promo, descuento)
