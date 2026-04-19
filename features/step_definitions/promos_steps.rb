@@ -1,3 +1,7 @@
+Dado('que no hay promos registradas') do
+  RepositorioPromos.new.delete_all
+end
+
 Dado('que no existe una promoción con el codigo {string}') do |string|
   # no hay nada que hacer
 end

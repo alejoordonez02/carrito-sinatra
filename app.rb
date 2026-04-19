@@ -109,7 +109,7 @@ get '/usuarios/:dni/productos' do
 end
 
 post '/promos' do
-  logger.debug("POST /promos:#{@params}")
+  logger.debug("POST /promos: #{@params}")
   promo = sistema.crear_promo(@params[:codigo], @params[:descuento])
   status 201
   { id: promo.id, codigo: promo.codigo, descuento: promo.descuento }.to_json
