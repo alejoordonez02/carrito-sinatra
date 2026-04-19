@@ -2,9 +2,11 @@ require 'spec_helper'
 require_relative '../../dominio/sistema'
 require_relative '../../dominio/usuario'
 require_relative '../../dominio/producto'
+require_relative '../../dominio/promo'
 require_relative '../../dominio/item_carrito'
 require_relative '../../persistencia/repositorio_usuarios'
 require_relative '../../persistencia/repositorio_productos'
+require_relative '../../persistencia/repositorio_promos'
 require_relative '../../dominio/errores/usuario_invalido_error'
 require_relative '../../dominio/errores/producto_invalido_error'
 
@@ -97,23 +99,28 @@ describe Sistema do
       repositorio_usuarios_mock
     end
 
-    it 'debería procesar el checkout del usuario' do
+    before(:each) do
       item_carrito_mock = instance_double(ItemCarrito)
       allow(item_carrito_mock).to receive(:precio).and_return(100)
-
       allow(usuario_mock).to receive(:items_carrito).and_return([item_carrito_mock, item_carrito_mock])
+    end
 
+    it 'debería procesar el checkout del usuario' do
       iva = 1.21
       expect(sistema.checkout_carrito_de_usuario('44480134', nil).total).to eq(200 * iva)
     end
 
     it 'debería vaciar el carrito del usuario' do
-      item_carrito_mock = instance_double(ItemCarrito)
-      allow(item_carrito_mock).to receive(:precio).and_return(100)
-      allow(usuario_mock).to receive(:items_carrito).and_return([item_carrito_mock, item_carrito_mock])
-
       expect(usuario_mock).to receive(:cambiar_carrito)
       sistema.checkout_carrito_de_usuario('44480134', nil)
+    end
+
+    xit 'debería aplicar promo si existe' do
+      promo = Promo.new('codigo-ejemplo', 70)
+      allow(repositorio_promos_mock).to receive(:find_by_codigo).and_return(promo)
+
+      checkout = sistema.checkout_carrito_de_usuario('44480134', promo)
+      expect(checkout.total).to eq 84.7
     end
   end
 
