@@ -26,4 +26,15 @@ describe Checkout do
       expect(checkout.total).to eq 200 * iva
     end
   end
+
+  describe 'con descuento' do
+    xit 'debería aplicar el descuento sobre el IVA' do
+      promo = Promo.new('un-código', 20)
+      item_mock = instance_double(ItemCarrito)
+      allow(item_mock).to receive(:precio).and_return(100)
+
+      checkout = described_class.new([item_mock], promo)
+      expect(checkout.total).to eq 96.8
+    end
+  end
 end
