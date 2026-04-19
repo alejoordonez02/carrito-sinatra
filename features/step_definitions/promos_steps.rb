@@ -5,12 +5,12 @@ end
 Cuando('agrego una promoción con el codigo {string}') do |codigo|
   @codigo = codigo
   @descuento = 25
-  cuerpo_peticion = { codigo:, descuento: @descuento }
+  cuerpo_peticion = { codigo:, descuento: @descuento }.to_json
   @respuesta = Faraday.post('/promos', cuerpo_peticion, { 'Content-Type' => 'application/json' })
 end
 
 Entonces('la promoción se crea exitosamente') do
-  expect(@respuesta).to be_sucessful
+  expect(@respuesta.status).to eq 201
   cuerpo_respuesta = JSON.parse(@respuesta.body)
 
   expect(cuerpo_respuesta['codigo']).to eq(@codigo)
