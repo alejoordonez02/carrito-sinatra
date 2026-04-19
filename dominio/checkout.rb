@@ -3,12 +3,15 @@ class Checkout
 
   attr_reader :items_carrito, :subtotal
 
-  def initialize(items_carrito, _promo)
+  def initialize(items_carrito, promo)
     @items_carrito = items_carrito
+    @promo = promo
     @subtotal = @items_carrito.map(&:precio).sum
   end
 
   def total
-    @subtotal * IVA
+    total = @subtotal * IVA
+    total = @promo.aplicar_descuento(total) unless @promo.nil?
+    total
   end
 end

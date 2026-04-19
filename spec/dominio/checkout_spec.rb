@@ -28,7 +28,7 @@ describe Checkout do
   end
 
   describe 'con descuento' do
-    xit 'debería aplicar el descuento sobre el IVA' do
+    it 'debería aplicar el descuento sobre el IVA' do
       promo = Promo.new('un-código', 20)
       item_mock = instance_double(ItemCarrito)
       allow(item_mock).to receive(:precio).and_return(100)
