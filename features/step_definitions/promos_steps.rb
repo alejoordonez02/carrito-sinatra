@@ -2,11 +2,20 @@ Dado('que no existe una promoción con el codigo {string}') do |string|
   # no hay nada que hacer
 end
 
+Dado('que existe el codigo {string} que da un {int} porciento de descuento') do |codigo, descuento|
+  cuerpo_peticion = { codigo:, descuento: }.to_json
+  @respuesta = Faraday.post('/promos', cuerpo_peticion, { 'Content-Type' => 'application/json' })
+end
+
 Cuando('agrego una promoción con el codigo {string}') do |codigo|
   @codigo = codigo
   @descuento = 25
   cuerpo_peticion = { codigo:, descuento: @descuento }.to_json
   @respuesta = Faraday.post('/promos', cuerpo_peticion, { 'Content-Type' => 'application/json' })
+end
+
+Cuando('hago checkout de mi carrito usando el codigo {string}') do |codigopromo|
+  @respuesta = Faraday.get("/usuarios/#{@dni}/productos?codigopromo=#{codigopromo}")
 end
 
 Entonces('la promoción se crea exitosamente') do
